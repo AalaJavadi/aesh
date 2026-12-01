@@ -1,0 +1,597 @@
+{
+  "people": [
+    {
+      "role": "teacher",
+      "slug": "سید-علیرضا-روح-زمین",
+      "name": "سید علیرضا روح زمین",
+      "specialty": "طراح گرافیک",
+      "image": "/assets/profiles/teacher/سید-علیرضا-روح-زمین.webp",
+      "path": "/teacher/%D8%B3%DB%8C%D8%AF-%D8%B9%D9%84%DB%8C%D8%B1%D8%B6%D8%A7-%D8%B1%D9%88%D8%AD-%D8%B2%D9%85%DB%8C%D9%86/",
+      "bio": "علیرضا روح‌زمین، طراح گرافیک و ادیتور ایرانی با بیش از ۲ سال سابقه فعالیت در حوزه طراحی و ویرایش محتوای بصری است. او فعالیت خود را با تمرکز بر طراحی‌های گرافیکی آغاز کرد و با تکیه بر خلاقیت، یادگیری مستمر و به‌روز نگه داشتن مهارت‌های خود، در زمینه‌های مختلف طراحی به تجربه قابل‌توجهی دست یافته است. حوزه تخصصی او شامل طراحی پوستر، کاور محصول، کارت ویزیت، بنرهای تبلیغاتی و سایر خدمات گرافیکی می‌باشد. او همواره تلاش می‌کند با ارائه طرح‌های خلاقانه، مدرن و متناسب با نیاز هر پروژه، بهترین نتیجه را برای مخاطبان و کارفرمایان خود رقم بزند. پیشرفت و یادگیری مداوم را یکی از اصول اصلی فعالیت حرفه‌ای خود می‌داند و همواره در مسیر ارتقای دانش و مهارت‌های طراحی گام برمی‌دارد."
+    },
+    {
+      "role": "teacher",
+      "slug": "اعلی-جوادی",
+      "name": "اعلی جوادی",
+      "specialty": "طراح گرافیک",
+      "image": "/assets/profiles/teacher/اعلی-جوادی.webp",
+      "path": "/teacher/%D8%A7%D8%B9%D9%84%DB%8C-%D8%AC%D9%88%D8%A7%D8%AF%DB%8C/",
+      "bio": "Where ideas take shape"
+    },
+    {
+      "role": "teacher",
+      "slug": "امیرحافظ-جعفری",
+      "name": "امیرحافظ جعفری",
+      "specialty": "طراح گرافیک",
+      "image": "/assets/profiles/teacher/امیرحافظ-جعفری.webp",
+      "path": "/teacher/%D8%A7%D9%85%DB%8C%D8%B1%D8%AD%D8%A7%D9%81%D8%B8-%D8%AC%D8%B9%D9%81%D8%B1%DB%8C/",
+      "bio": ""
+    },
+    {
+      "role": "teacher",
+      "slug": "مهدی-رافعی",
+      "name": "مهدی رافعی",
+      "specialty": "طراح گرافیک",
+      "image": "/assets/profiles/teacher/مهدی-رافعی.webp",
+      "path": "/teacher/%D9%85%D9%87%D8%AF%DB%8C-%D8%B1%D8%A7%D9%81%D8%B9%DB%8C/",
+      "bio": ""
+    },
+    {
+      "role": "teacher",
+      "slug": "مهدی-اخلاقی",
+      "name": "مهدی اخلاقی",
+      "specialty": "طراح گرافیک",
+      "image": "/assets/profiles/teacher/مهدی-اخلاقی.webp",
+      "path": "/teacher/%D9%85%D9%87%D8%AF%DB%8C-%D8%A7%D8%AE%D9%84%D8%A7%D9%82%DB%8C/",
+      "bio": ""
+    },
+    {
+      "role": "teacher",
+      "slug": "دانیال-تبریزی",
+      "name": "دانیال تبریزی",
+      "specialty": "طراح گرافیک",
+      "image": "/assets/profiles/teacher/دانیال-تبریزی.webp",
+      "path": "/teacher/%D8%AF%D8%A7%D9%86%DB%8C%D8%A7%D9%84-%D8%AA%D8%A8%D8%B1%DB%8C%D8%B2%DB%8C/",
+      "bio": "دانیال تبریزی ادیتور و طراح گرافیکی"
+    },
+    {
+      "role": "teacher",
+      "slug": "پوریا-ملایی",
+      "name": "پوریا ملایی",
+      "specialty": "طراح گرافیک",
+      "image": "/assets/profiles/teacher/پوریا-ملایی.webp",
+      "path": "/teacher/%D9%BE%D9%88%D8%B1%DB%8C%D8%A7-%D9%85%D9%84%D8%A7%DB%8C%DB%8C/",
+      "bio": "درود! بنده طراح گرافیک با موبایل و نمونه‌کارهای جذاب پوستر با انواع مختلف ، کاور پست ، بنر تبلیغاتی ، بنر سایت و..."
+    },
+    {
+      "role": "teacher",
+      "slug": "امیرعلی-علوی",
+      "name": "سید امیرعلی علوی",
+      "specialty": "ادیتور ماینکرفتی",
+      "image": "/assets/profiles/teacher/امیرعلی-علوی.webp",
+      "path": "/teacher/%D8%A7%D9%85%DB%8C%D8%B1%D8%B9%D9%84%DB%8C-%D8%B9%D9%84%D9%88%DB%8C/",
+      "bio": "امیر علی علوی هستم 3 سال سابقه دارم سبک ماینکرفتی ادیت میزنم."
+    },
+    {
+      "role": "teacher",
+      "slug": "امیرعلی-رهنما",
+      "name": "امیرعلی رهنما",
+      "specialty": "ادیتور ماینکرفتی",
+      "image": "/assets/profiles/teacher/امیرعلی-رهنما.webp",
+      "path": "/teacher/%D8%A7%D9%85%DB%8C%D8%B1%D8%B9%D9%84%DB%8C-%D8%B1%D9%87%D9%86%D9%85%D8%A7/",
+      "bio": "امیر علی رهنما ادیتور تخصصی ماینکرفتی و لوگو هستم که در زمینه های مختلف دیگر هم فعالیت دارم و میتونید برای خرید به آیدی در تلگرام و روبیکا پیام دهید @Its_Riozaki و چنل بنده برای دیدن نمونه کار ها @Riozaki_gfx"
+    },
+    {
+      "role": "teacher",
+      "slug": "کسری-ثابت",
+      "name": "کسری ثابت",
+      "specialty": "طراح گرافیک",
+      "image": "/assets/profiles/teacher/کسری-ثابت.webp",
+      "path": "/teacher/%DA%A9%D8%B3%D8%B1%DB%8C-%D8%AB%D8%A7%D8%A8%D8%AA/",
+      "bio": "من یک لوگو آرتیستم با سابقه ی بیش از ۳ سال در زمینه ی ادیت و گرافیک و من سعی و تلاشمو میکنم که با بهترین کیفیت کار مشتری رو تحویل بدم و به غیر لوگو سبک های تامنیل و آرت و چنل آرت و ... \nو من به قیمت های بسیار مناسب به شما ها کار میفروشم"
+    },
+    {
+      "role": "teacher",
+      "slug": "سبحان-جلیلی-فر",
+      "name": "سبحان جلیلی فر",
+      "specialty": "طراح گرافیک",
+      "image": "/assets/profiles/teacher/سبحان-جلیلی-فر.webp",
+      "path": "/teacher/%D8%B3%D8%A8%D8%AD%D8%A7%D9%86-%D8%AC%D9%84%DB%8C%D9%84%DB%8C-%D9%81%D8%B1/",
+      "bio": "سبحان جلیلی فر هستم ٢ سال هست که تایپوگرافی و لوگو میزنم کار های خاص و مینیمال و سبک جدید"
+    },
+    {
+      "role": "teacher",
+      "slug": "کمیل-احسانی",
+      "name": "کمیل احسانی",
+      "specialty": "طراح گرافیک",
+      "image": "/assets/profiles/teacher/کمیل-احسانی.webp",
+      "path": "/teacher/%DA%A9%D9%85%DB%8C%D9%84-%D8%A7%D8%AD%D8%B3%D8%A7%D9%86%DB%8C/",
+      "bio": "احسانی ، ادیتور و طراح گرافیک ، جان بخشی با موبایل ، به ایده ها"
+    },
+    {
+      "role": "teacher",
+      "slug": "امیرعلی-رمضانی",
+      "name": "امیرعلی رمضانی",
+      "specialty": "طراح گرافیک",
+      "image": "/assets/profiles/teacher/امیرعلی-رمضانی.webp",
+      "path": "/teacher/%D8%A7%D9%85%DB%8C%D8%B1%D8%B9%D9%84%DB%8C-%D8%B1%D9%85%D8%B6%D8%A7%D9%86%DB%8C/",
+      "bio": "۴سال گرافیک ۶ سال ادیت ویدیو"
+    },
+    {
+      "role": "teacher",
+      "slug": "امیر-نصیری",
+      "name": "امیر نصیری",
+      "specialty": "طراح گرافیک",
+      "image": "/assets/content/feae6eb5647101593173.webp",
+      "path": "/teacher/%D8%A7%D9%85%DB%8C%D8%B1-%D9%86%D8%B5%DB%8C%D8%B1%DB%8C/",
+      "bio": "نوا گرافیک در حوضه تامبنیل، پروفایل و یا چنل‌آرت ماینکرفتی برای چنل یوتیوب شما ، لوگوی سرور و... و پوستر تبلیغاتی محصولات در خدمت شماست ."
+    },
+    {
+      "role": "teacher",
+      "slug": "رهام-اکبری",
+      "name": "رهام اکبری",
+      "specialty": "طراح گرافیک",
+      "image": "/assets/content/52e595f097bbb235167d.webp",
+      "path": "/teacher/%D8%B1%D9%87%D8%A7%D9%85-%D8%A7%DA%A9%D8%A8%D8%B1%DB%8C/",
+      "bio": "سلام رهام اکبری هستم ملقب به فیکی \nدر سبک های روسی٫گیمینگ٫ریلتی٫ماینکرفتی٫پوستر فعالیت دارم"
+    },
+    {
+      "role": "teacher",
+      "slug": "ایمان-میرزایی",
+      "name": "ایمان میرزائی",
+      "specialty": "طراح گرافیک",
+      "image": "/assets/content/fc629c000f0ae4c09d22.webp",
+      "path": "/teacher/%D8%A7%DB%8C%D9%85%D8%A7%D9%86-%D9%85%DB%8C%D8%B1%D8%B2%D8%A7%DB%8C%DB%8C/",
+      "bio": "ایمان میرزائی، طراح گرافیک، فعالیت خود را از ۱۴۰۱و فعالیت حرفه‌ای خود را از سال ۱۴۰۳ آغاز کرد. تمرکز تخصصی او بر طراحی اقلام تبلیغاتی و هنری است. او در زمینه‌های طراحی تامبنیل، لوگو، پوسترهای تبلیغاتی، تایپوگرافی و طراحی لوگوی گیمینگ مهارت دارد. فلسفه کاری او بر پایه «تلفیق زیبایی‌شناسی بصری با اثربخشیِ پیامی» استوار است. او با بهره‌گیری از اصول علمی گرافیک و درک نیاز بازار، آثاری متمایز و حرفه‌ای ارائه می‌دهد.\nفعالیت اصلی در تلگرام است ،\nدر صورت مشکل اینترنتی در روبیکا پاسخ گو هستیم"
+    },
+    {
+      "role": "teacher",
+      "slug": "ایمان-صالحی",
+      "name": "ایمان صالحی",
+      "specialty": "طراح گرافیک",
+      "image": "/assets/content/305e44d6ee1c22fe61bb.webp",
+      "path": "/teacher/%D8%A7%DB%8C%D9%85%D8%A7%D9%86-%D8%B5%D8%A7%D9%84%D8%AD%DB%8C/",
+      "bio": "ایمان صالحی، ۱۶ ساله، طراح گرافیک با تمرکز بر خلق طرح‌های خلاقانه، مدرن و هدفمند. رویکرد من در طراحی، تلفیق زیبایی بصری با انتقال مؤثر پیام و خلق آثاری متناسب با هویت هر برند است.\n\nخدمات تخصصی\n\n- طراحی بنرهای تبلیغاتی وب‌سایت\n- طراحی کارت ویزیت حرفه‌ای\n- طراحی تراکت و پوستر تبلیغاتی\n- طراحی بصری و معرفی محصولات\n- ریدیزاین و بازطراحی گرافیکی\n\nهدف من، خلق تجربه‌ای متمایز از طریق طراحی حرفه‌ای و تبدیل ایده‌ها به آثاری تأثیرگذار و ماندگار است."
+    },
+    {
+      "role": "teacher",
+      "slug": "امیر-رضا-صفدری",
+      "name": "امیر رضا صفدری",
+      "specialty": "طراح گرافیک",
+      "image": "/assets/content/60468151988d4f1c1691.webp",
+      "path": "/teacher/%D8%A7%D9%85%DB%8C%D8%B1-%D8%B1%D8%B6%D8%A7-%D8%B5%D9%81%D8%AF%D8%B1%DB%8C/",
+      "bio": "به نام خدا\nامیر رضا هستم\nرفقا میگن قیام که اسم رسانم هست\nحدود یه سال و چند ماهی هست که شروع کردم\nتوی کار(پوستر های مذهبی،پروفایل،لوگو،دستنویس،هوش مصنوعی و...)هستم\nبیشتر توی کار طراحی پوستر هستم و از این کار شروع کردم تا الان که کار دستنویس و... انجام میدم\nفعالیتم توی روبیکا و ایتا هستش"
+    },
+    {
+      "role": "student",
+      "slug": "مهدی-صابر",
+      "name": "مهدی صابر",
+      "specialty": "ادیتور تصویر",
+      "image": "/assets/profiles/student/مهدی-صابر.webp",
+      "path": "/student/%D9%85%D9%87%D8%AF%DB%8C-%D8%B5%D8%A7%D8%A8%D8%B1/",
+      "bio": "مهدیم ملقب به نینجا"
+    },
+    {
+      "role": "student",
+      "slug": "امیر-بابایی",
+      "name": "امیر بابائی",
+      "specialty": "ادیتور ماینکرفتی",
+      "image": "/assets/content/f0a44310b7a854d8dbf9.webp",
+      "path": "/student/%D8%A7%D9%85%DB%8C%D8%B1-%D8%A8%D8%A7%D8%A8%D8%A7%DB%8C%DB%8C/",
+      "bio": "من امیرم|سانی عاشق ساختن و یاد گرفتن"
+    },
+    {
+      "role": "student",
+      "slug": "امیر-ملک-رییسی",
+      "name": "امیر ملک رئیسی",
+      "specialty": "ادیتور تصویر",
+      "image": "/assets/profiles/student/امیر-ملک-رییسی.webp",
+      "path": "/student/%D8%A7%D9%85%DB%8C%D8%B1-%D9%85%D9%84%DA%A9-%D8%B1%DB%8C%DB%8C%D8%B3%DB%8C/",
+      "bio": "آیبیس پینت ایکس\nپیکسلب\nتوجی موشن \nالایت موشن\nکانوا\nفوتوپیا"
+    },
+    {
+      "role": "student",
+      "slug": "امیر-مهدی-دهقان",
+      "name": "امیر مهدی دهقان",
+      "specialty": "ادیتور تصویر",
+      "image": "/assets/content/f1600a78ba596c9f3550.webp",
+      "path": "/student/%D8%A7%D9%85%DB%8C%D8%B1-%D9%85%D9%87%D8%AF%DB%8C-%D8%AF%D9%87%D9%82%D8%A7%D9%86/",
+      "bio": "وکسون گرافیک هستم یک طراح گرافیک و تامنیل آرتیست"
+    },
+    {
+      "role": "student",
+      "slug": "سپهر-حیدری",
+      "name": "سپهر حیدری",
+      "specialty": "ادیتور ماینکرفتی",
+      "image": "/assets/content/66997487cbbec5d63440.webp",
+      "path": "/student/%D8%B3%D9%BE%D9%87%D8%B1-%D8%AD%DB%8C%D8%AF%D8%B1%DB%8C/",
+      "bio": "درود بنده سپی یا همون سپهر هستم که تقریبا 1 سال نیم ادیت رو شروع کردم و هر روز مدل های مختلف رو امتحان میکنم تا توی کارم پیشرفت کنم و بهترین خودمو ارائه بدم"
+    },
+    {
+      "role": "student",
+      "slug": "محمد-هادی-جهانی-مجد",
+      "name": "محمد هادی جهانی مجد",
+      "specialty": "ادیتور تصویر",
+      "image": "/assets/profiles/student/محمد-هادی-جهانی-مجد.webp",
+      "path": "/student/%D9%85%D8%AD%D9%85%D8%AF-%D9%87%D8%A7%D8%AF%DB%8C-%D8%AC%D9%87%D8%A7%D9%86%DB%8C-%D9%85%D8%AC%D8%AF/",
+      "bio": "هادی هستم | ادیتور تصاویر\nفعال در سبک روسی، همیشه در حال یادگیری و تجربه سبک‌های جدید."
+    },
+    {
+      "role": "student",
+      "slug": "سپهر-یحیی-پور",
+      "name": "سپهر یحیی پور",
+      "specialty": "ادیتور ماینکرفتی",
+      "image": "/assets/content/e4b89dba9fa786e8876c.webp",
+      "path": "/student/%D8%B3%D9%BE%D9%87%D8%B1-%DB%8C%D8%AD%DB%8C%DB%8C-%D9%BE%D9%88%D8%B1/",
+      "bio": "سپهر یحیی پور ادیتور ماینکرفتی"
+    },
+    {
+      "role": "student",
+      "slug": "محمد-جواد-ساسانی",
+      "name": "محمد جواد ساسانی",
+      "specialty": "ادیتور ماینکرفتی",
+      "image": "/assets/content/532403fcea94528b105a.webp",
+      "path": "/student/%D9%85%D8%AD%D9%85%D8%AF-%D8%AC%D9%88%D8%A7%D8%AF-%D8%B3%D8%A7%D8%B3%D8%A7%D9%86%DB%8C/",
+      "bio": "من محمد جواد هستم که در دنیای ادیت با لقب پاتریک شناخته می‌شوم. حدود ۵ ماه سابقه فعالیت در زمینه ادیت، طراحی تامنیل ماینکرافتی و طراحی لوگو دارم.\n\nتخصص اصلی من ساخت تامنیل‌های ماینکرافتی با سبک سینمایی و سه‌بعدی است. به ترکیب‌بندی، نورپردازی، رنگ‌پردازی و خلق طرح‌های خلاقانه علاقه دارم و همیشه سعی می‌کنم با یادگیری و تمرین، کیفیت کارهایم را بهتر کنم.\n\nصاحب کانال «پاتریک گرافیک» هستم و در آن به فعالیت‌های گرافیکی و معرفی نمونه‌کارهایم می‌پردازم.\n\nهدف من پیشرفت در دنیای طراحی، ساخت آثار متفاوت و ایجاد سبک شخصی خودم در زمینه گرافیک و تامنیل‌سازی است."
+    },
+    {
+      "role": "student",
+      "slug": "علیرضا-کیانی",
+      "name": "علیرضا کیانی",
+      "specialty": "ادیتور تصویر",
+      "image": "/assets/profiles/student/علیرضا-کیانی.webp",
+      "path": "/student/%D8%B9%D9%84%DB%8C%D8%B1%D8%B6%D8%A7-%DA%A9%DB%8C%D8%A7%D9%86%DB%8C/",
+      "bio": "ادیتور ویدیو انواع سبک \nلوگو موشن و بنر استوری هم بلدم \nو حدود ۱ سال  تو این کارم"
+    },
+    {
+      "role": "student",
+      "slug": "ایلیا-محمدی",
+      "name": "ایلیا محمدی",
+      "specialty": "نقاش دیجیتال",
+      "image": "/assets/profiles/student/ایلیا-محمدی.webp",
+      "path": "/student/%D8%A7%DB%8C%D9%84%DB%8C%D8%A7-%D9%85%D8%AD%D9%85%D8%AF%DB%8C/",
+      "bio": "ایلیا محمدی هستم ملقب به لفبین با حدودا ۱ سال سابقه"
+    },
+    {
+      "role": "student",
+      "slug": "باربد-عاجلو",
+      "name": "باربد عاجلو",
+      "specialty": "ادیتور تصویر",
+      "image": "",
+      "path": "/student/%D8%A8%D8%A7%D8%B1%D8%A8%D8%AF-%D8%B9%D8%A7%D8%AC%D9%84%D9%88/",
+      "bio": "سلام من باربدم از اسفند هست کا کار های گرافیکی و تامنیل انجام می دهم.ملقب به zone.سبک های من:ماینکرفتی،ریلیتی،مونتاژ،روسی،فوتبالی"
+    }
+  ],
+  "works": [
+    {
+      "id": "work_mv1a6bzi_pzan82",
+      "slug": "طراحی-گرافیک-تبلیغاتی-نوشیدنی-های-سرد",
+      "owner_role": "teacher",
+      "owner_slug": "اعلی-جوادی",
+      "owner_name": "اعلی جوادی",
+      "title": "طراحی گرافیک تبلیغاتی نوشیدنی‌ سرد",
+      "image": "/assets/portfolio/thumbs/طراحی-گرافیک-تبلیغاتی-نوشیدنی-های-سرد.webp",
+      "path": "/work/%D8%B7%D8%B1%D8%A7%D8%AD%DB%8C-%DA%AF%D8%B1%D8%A7%D9%81%DB%8C%DA%A9-%D8%AA%D8%A8%D9%84%DB%8C%D8%BA%D8%A7%D8%AA%DB%8C-%D9%86%D9%88%D8%B4%DB%8C%D8%AF%D9%86%DB%8C-%D9%87%D8%A7%DB%8C-%D8%B3%D8%B1%D8%AF/",
+      "published_at": null
+    },
+    {
+      "id": "work_mv1a5j0n_9g8o0y",
+      "slug": "بنر-تبلیغاتی-ساعت-مچی-کلاسیک",
+      "owner_role": "teacher",
+      "owner_slug": "اعلی-جوادی",
+      "owner_name": "اعلی جوادی",
+      "title": "بنر تبلیغاتی ساعت مچی کلاسیک",
+      "image": "/assets/portfolio/thumbs/بنر-تبلیغاتی-ساعت-مچی-کلاسیک.webp",
+      "path": "/work/%D8%A8%D9%86%D8%B1-%D8%AA%D8%A8%D9%84%DB%8C%D8%BA%D8%A7%D8%AA%DB%8C-%D8%B3%D8%A7%D8%B9%D8%AA-%D9%85%DA%86%DB%8C-%DA%A9%D9%84%D8%A7%D8%B3%DB%8C%DA%A9/",
+      "published_at": null
+    },
+    {
+      "id": "work_mv1a2oc8_gx67my",
+      "slug": "پوستر-تبلیغاتی-پیتزا-هالوپینو",
+      "owner_role": "teacher",
+      "owner_slug": "سید-علیرضا-روح-زمین",
+      "owner_name": "سید علیرضا روح زمین",
+      "title": "پوستر تبلیغاتی پیتزا هالوپینو",
+      "image": "/assets/portfolio/thumbs/پوستر-تبلیغاتی-پیتزا-هالوپینو.webp",
+      "path": "/work/%D9%BE%D9%88%D8%B3%D8%AA%D8%B1-%D8%AA%D8%A8%D9%84%DB%8C%D8%BA%D8%A7%D8%AA%DB%8C-%D9%BE%DB%8C%D8%AA%D8%B2%D8%A7-%D9%87%D8%A7%D9%84%D9%88%D9%BE%DB%8C%D9%86%D9%88/",
+      "published_at": null
+    },
+    {
+      "id": "work_mv1a1syu_91zqm1",
+      "slug": "پوستر-تبلیغاتی-بستنی-توت-فرنگی",
+      "owner_role": "teacher",
+      "owner_slug": "سید-علیرضا-روح-زمین",
+      "owner_name": "سید علیرضا روح زمین",
+      "title": "پوستر تبلیغاتی بستنی توت فرنگی",
+      "image": "/assets/portfolio/thumbs/پوستر-تبلیغاتی-بستنی-توت-فرنگی.webp",
+      "path": "/work/%D9%BE%D9%88%D8%B3%D8%AA%D8%B1-%D8%AA%D8%A8%D9%84%DB%8C%D8%BA%D8%A7%D8%AA%DB%8C-%D8%A8%D8%B3%D8%AA%D9%86%DB%8C-%D8%AA%D9%88%D8%AA-%D9%81%D8%B1%D9%86%DA%AF%DB%8C/",
+      "published_at": null
+    },
+    {
+      "id": "work_mv1a0cu0_1dvahz",
+      "slug": "پوستر-تبلیغاتی-کیک-شکلاتی-دبی",
+      "owner_role": "teacher",
+      "owner_slug": "دانیال-تبریزی",
+      "owner_name": "دانیال تبریزی",
+      "title": "پوستر تبلیغاتی کیک شکلاتی دبی",
+      "image": "/assets/portfolio/thumbs/پوستر-تبلیغاتی-کیک-شکلاتی-دبی.webp",
+      "path": "/work/%D9%BE%D9%88%D8%B3%D8%AA%D8%B1-%D8%AA%D8%A8%D9%84%DB%8C%D8%BA%D8%A7%D8%AA%DB%8C-%DA%A9%DB%8C%DA%A9-%D8%B4%DA%A9%D9%84%D8%A7%D8%AA%DB%8C-%D8%AF%D8%A8%DB%8C/",
+      "published_at": null
+    },
+    {
+      "id": "work_mv19zb3p_udwvvs",
+      "slug": "پوستر-تبلیغاتی-ساعت-مچی-لوکس-فوکسی",
+      "owner_role": "teacher",
+      "owner_slug": "دانیال-تبریزی",
+      "owner_name": "دانیال تبریزی",
+      "title": "پوستر تبلیغاتی ساعت مچی لوکس فوکسی",
+      "image": "/assets/portfolio/thumbs/پوستر-تبلیغاتی-ساعت-مچی-لوکس-فوکسی.webp",
+      "path": "/work/%D9%BE%D9%88%D8%B3%D8%AA%D8%B1-%D8%AA%D8%A8%D9%84%DB%8C%D8%BA%D8%A7%D8%AA%DB%8C-%D8%B3%D8%A7%D8%B9%D8%AA-%D9%85%DA%86%DB%8C-%D9%84%D9%88%DA%A9%D8%B3-%D9%81%D9%88%DA%A9%D8%B3%DB%8C/",
+      "published_at": null
+    },
+    {
+      "id": "work_mv19yl5r_8fp91u",
+      "slug": "پوستر-تبلیغاتی-نوشیدنی-کوکاکولا-کلاسیک",
+      "owner_role": "teacher",
+      "owner_slug": "دانیال-تبریزی",
+      "owner_name": "دانیال تبریزی",
+      "title": "پوستر تبلیغاتی نوشیدنی کوکاکولا کلاسیک",
+      "image": "/assets/portfolio/thumbs/پوستر-تبلیغاتی-نوشیدنی-کوکاکولا-کلاسیک.webp",
+      "path": "/work/%D9%BE%D9%88%D8%B3%D8%AA%D8%B1-%D8%AA%D8%A8%D9%84%DB%8C%D8%BA%D8%A7%D8%AA%DB%8C-%D9%86%D9%88%D8%B4%DB%8C%D8%AF%D9%86%DB%8C-%DA%A9%D9%88%DA%A9%D8%A7%DA%A9%D9%88%D9%84%D8%A7-%DA%A9%D9%84%D8%A7%D8%B3%DB%8C%DA%A9/",
+      "published_at": null
+    },
+    {
+      "id": "work_mv19xuyd_4h95zp",
+      "slug": "اینفوگرافیک-تبلیغاتی-ماوس-گیمینگ",
+      "owner_role": "teacher",
+      "owner_slug": "دانیال-تبریزی",
+      "owner_name": "دانیال تبریزی",
+      "title": "اینفوگرافیک تبلیغاتی ماوس گیمینگ",
+      "image": "/assets/portfolio/thumbs/اینفوگرافیک-تبلیغاتی-ماوس-گیمینگ.webp",
+      "path": "/work/%D8%A7%DB%8C%D9%86%D9%81%D9%88%DA%AF%D8%B1%D8%A7%D9%81%DB%8C%DA%A9-%D8%AA%D8%A8%D9%84%DB%8C%D8%BA%D8%A7%D8%AA%DB%8C-%D9%85%D8%A7%D9%88%D8%B3-%DA%AF%DB%8C%D9%85%DB%8C%D9%86%DA%AF/",
+      "published_at": null
+    },
+    {
+      "id": "work_mv19uvf2_yk3p1l",
+      "slug": "پوستر-تبلیغاتی-rx580",
+      "owner_role": "teacher",
+      "owner_slug": "دانیال-تبریزی",
+      "owner_name": "دانیال تبریزی",
+      "title": "پوستر تبلیغاتی rx580",
+      "image": "/assets/portfolio/thumbs/پوستر-تبلیغاتی-rx580.webp",
+      "path": "/work/%D9%BE%D9%88%D8%B3%D8%AA%D8%B1-%D8%AA%D8%A8%D9%84%DB%8C%D8%BA%D8%A7%D8%AA%DB%8C-rx580/",
+      "published_at": null
+    },
+    {
+      "id": "work_mv19sfil_8b1w5i",
+      "slug": "طراحی-بسته-بندی-نوت-بار",
+      "owner_role": "teacher",
+      "owner_slug": "امیرحافظ-جعفری",
+      "owner_name": "امیرحافظ جعفری",
+      "title": "طراحی بسته‌بندی نوت بار",
+      "image": "/assets/portfolio/thumbs/طراحی-بسته-بندی-نوت-بار.webp",
+      "path": "/work/%D8%B7%D8%B1%D8%A7%D8%AD%DB%8C-%D8%A8%D8%B3%D8%AA%D9%87-%D8%A8%D9%86%D8%AF%DB%8C-%D9%86%D9%88%D8%AA-%D8%A8%D8%A7%D8%B1/",
+      "published_at": null
+    },
+    {
+      "id": "work_mv19rdae_l0mxk7",
+      "slug": "بنر-تبلیغاتی-ایفون-17-پرو",
+      "owner_role": "teacher",
+      "owner_slug": "امیرحافظ-جعفری",
+      "owner_name": "امیرحافظ جعفری",
+      "title": "بنر تبلیغاتی آیفون ۱۷ پرو",
+      "image": "/assets/portfolio/thumbs/بنر-تبلیغاتی-ایفون-17-پرو.webp",
+      "path": "/work/%D8%A8%D9%86%D8%B1-%D8%AA%D8%A8%D9%84%DB%8C%D8%BA%D8%A7%D8%AA%DB%8C-%D8%A7%DB%8C%D9%81%D9%88%D9%86-17-%D9%BE%D8%B1%D9%88/",
+      "published_at": null
+    },
+    {
+      "id": "work_mv19pmbx_8eezc8",
+      "slug": "لوگوتایپ-تهران-امیرحافظ-جعفری",
+      "owner_role": "teacher",
+      "owner_slug": "امیرحافظ-جعفری",
+      "owner_name": "امیرحافظ جعفری",
+      "title": "لوگوتایپ <تهران>",
+      "image": "/assets/portfolio/thumbs/لوگوتایپ-تهران-امیرحافظ-جعفری.webp",
+      "path": "/work/%D9%84%D9%88%DA%AF%D9%88%D8%AA%D8%A7%DB%8C%D9%BE-%D8%AA%D9%87%D8%B1%D8%A7%D9%86-%D8%A7%D9%85%DB%8C%D8%B1%D8%AD%D8%A7%D9%81%D8%B8-%D8%AC%D8%B9%D9%81%D8%B1%DB%8C/",
+      "published_at": null
+    },
+    {
+      "id": "work_mv19nw0u_f82bss",
+      "slug": "لوگوتایپ-تهران",
+      "owner_role": "teacher",
+      "owner_slug": "امیرحافظ-جعفری",
+      "owner_name": "امیرحافظ جعفری",
+      "title": "لوگوتایپ <پایتخت>",
+      "image": "/assets/portfolio/thumbs/لوگوتایپ-تهران.webp",
+      "path": "/work/%D9%84%D9%88%DA%AF%D9%88%D8%AA%D8%A7%DB%8C%D9%BE-%D8%AA%D9%87%D8%B1%D8%A7%D9%86/",
+      "published_at": null
+    },
+    {
+      "id": "work_mv19k69i_y0wwxb",
+      "slug": "پوستر-تبلیغاتی-کرم-مرطوب-کننده-دست-و-صورت",
+      "owner_role": "teacher",
+      "owner_slug": "پوریا-ملایی",
+      "owner_name": "پوریا ملایی",
+      "title": "پوستر تبلیغاتی کرم مرطوب‌کننده دست و صورت",
+      "image": "/assets/portfolio/thumbs/پوستر-تبلیغاتی-کرم-مرطوب-کننده-دست-و-صورت.webp",
+      "path": "/work/%D9%BE%D9%88%D8%B3%D8%AA%D8%B1-%D8%AA%D8%A8%D9%84%DB%8C%D8%BA%D8%A7%D8%AA%DB%8C-%DA%A9%D8%B1%D9%85-%D9%85%D8%B1%D8%B7%D9%88%D8%A8-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%D8%AF%D8%B3%D8%AA-%D9%88-%D8%B5%D9%88%D8%B1%D8%AA/",
+      "published_at": null
+    },
+    {
+      "id": "work_mv19ik5q_qprqpt",
+      "slug": "پوستر-تبلیغاتی-هدفون-jbl",
+      "owner_role": "teacher",
+      "owner_slug": "پوریا-ملایی",
+      "owner_name": "پوریا ملایی",
+      "title": "پوستر تبلیغاتی هدفون JBL",
+      "image": "/assets/portfolio/thumbs/پوستر-تبلیغاتی-هدفون-jbl.webp",
+      "path": "/work/%D9%BE%D9%88%D8%B3%D8%AA%D8%B1-%D8%AA%D8%A8%D9%84%DB%8C%D8%BA%D8%A7%D8%AA%DB%8C-%D9%87%D8%AF%D9%81%D9%88%D9%86-jbl/",
+      "published_at": null
+    },
+    {
+      "id": "work_muzozuet_ygf8ru",
+      "slug": "لوگو-حرف-e",
+      "owner_role": "teacher",
+      "owner_slug": "کسری-ثابت",
+      "owner_name": "کسری ثابت",
+      "title": "لوگو حرف E",
+      "image": "/assets/portfolio/thumbs/لوگو-حرف-e.webp",
+      "path": "/work/%D9%84%D9%88%DA%AF%D9%88-%D8%AD%D8%B1%D9%81-e/",
+      "published_at": null
+    },
+    {
+      "id": "work_muzov9n1_vxlkdf",
+      "slug": "لوگو-کلمه-loid",
+      "owner_role": "teacher",
+      "owner_slug": "کسری-ثابت",
+      "owner_name": "کسری ثابت",
+      "title": "لوگو کلمه loidme",
+      "image": "/assets/portfolio/thumbs/لوگو-کلمه-loid.webp",
+      "path": "/work/%D9%84%D9%88%DA%AF%D9%88-%DA%A9%D9%84%D9%85%D9%87-loid/",
+      "published_at": null
+    },
+    {
+      "id": "work_muzou3fh_pvmliw",
+      "slug": "لوگو-حرف-a",
+      "owner_role": "teacher",
+      "owner_slug": "کسری-ثابت",
+      "owner_name": "کسری ثابت",
+      "title": "لوگو حرف A",
+      "image": "/assets/portfolio/thumbs/لوگو-حرف-a.webp",
+      "path": "/work/%D9%84%D9%88%DA%AF%D9%88-%D8%AD%D8%B1%D9%81-a/",
+      "published_at": null
+    },
+    {
+      "id": "work_muzomprq_owub83",
+      "slug": "فتومونتاژ-محصول-ساقه-طلایی",
+      "owner_role": "student",
+      "owner_slug": "مهدی-صابر",
+      "owner_name": "مهدی صابر",
+      "title": "فتومونتاژ محصول ساقه طلایی",
+      "image": "/assets/portfolio/thumbs/فتومونتاژ-محصول-ساقه-طلایی.webp",
+      "path": "/work/%D9%81%D8%AA%D9%88%D9%85%D9%88%D9%86%D8%AA%D8%A7%DA%98-%D9%85%D8%AD%D8%B5%D9%88%D9%84-%D8%B3%D8%A7%D9%82%D9%87-%D8%B7%D9%84%D8%A7%DB%8C%DB%8C/",
+      "published_at": null
+    },
+    {
+      "id": "work_muzolz24_upq0es",
+      "slug": "پوستر-تبلیغاتی-رانی",
+      "owner_role": "student",
+      "owner_slug": "مهدی-صابر",
+      "owner_name": "مهدی صابر",
+      "title": "پوستر تبلیغاتی رانی",
+      "image": "/assets/portfolio/thumbs/پوستر-تبلیغاتی-رانی.webp",
+      "path": "/work/%D9%BE%D9%88%D8%B3%D8%AA%D8%B1-%D8%AA%D8%A8%D9%84%DB%8C%D8%BA%D8%A7%D8%AA%DB%8C-%D8%B1%D8%A7%D9%86%DB%8C/",
+      "published_at": null
+    },
+    {
+      "id": "work_muzokwt8_l9d0e5",
+      "slug": "طراحی-بسته-بندی-اسنک-پفکی-چی-توز",
+      "owner_role": "student",
+      "owner_slug": "مهدی-صابر",
+      "owner_name": "مهدی صابر",
+      "title": "طراحی بسته‌بندی اسنک پفکی چی‌توز",
+      "image": "/assets/portfolio/thumbs/طراحی-بسته-بندی-اسنک-پفکی-چی-توز.webp",
+      "path": "/work/%D8%B7%D8%B1%D8%A7%D8%AD%DB%8C-%D8%A8%D8%B3%D8%AA%D9%87-%D8%A8%D9%86%D8%AF%DB%8C-%D8%A7%D8%B3%D9%86%DA%A9-%D9%BE%D9%81%DA%A9%DB%8C-%DA%86%DB%8C-%D8%AA%D9%88%D8%B2/",
+      "published_at": null
+    },
+    {
+      "id": "work_muzofkhw_rstfaf",
+      "slug": "تامنیل-دونات-اس-ام-پی",
+      "owner_role": "teacher",
+      "owner_slug": "امیرعلی-علوی",
+      "owner_name": "سید امیرعلی علوی",
+      "title": "تامنیل دونات اس ام پی",
+      "image": "/assets/portfolio/thumbs/تامنیل-دونات-اس-ام-پی.webp",
+      "path": "/work/%D8%AA%D8%A7%D9%85%D9%86%DB%8C%D9%84-%D8%AF%D9%88%D9%86%D8%A7%D8%AA-%D8%A7%D8%B3-%D8%A7%D9%85-%D9%BE%DB%8C/",
+      "published_at": null
+    },
+    {
+      "id": "work_muzodp6j_tdqgr2",
+      "slug": "تامنیل-1-تا-100-روز-ماینکرفتی",
+      "owner_role": "teacher",
+      "owner_slug": "امیرعلی-علوی",
+      "owner_name": "سید امیرعلی علوی",
+      "title": "تامنیل 1 تا 100 روز ماینکرفتی",
+      "image": "/assets/portfolio/thumbs/تامنیل-1-تا-100-روز-ماینکرفتی.webp",
+      "path": "/work/%D8%AA%D8%A7%D9%85%D9%86%DB%8C%D9%84-1-%D8%AA%D8%A7-100-%D8%B1%D9%88%D8%B2-%D9%85%D8%A7%DB%8C%D9%86%DA%A9%D8%B1%D9%81%D8%AA%DB%8C/",
+      "published_at": null
+    },
+    {
+      "id": "work_muzo3iir_0gc4wx",
+      "slug": "تامنیل-مدرن-پرکتیس",
+      "owner_role": "student",
+      "owner_slug": "امیر-بابایی",
+      "owner_name": "امیر بابائی",
+      "title": "تامنیل مدرن پرکتیس",
+      "image": "/assets/portfolio/thumbs/تامنیل-مدرن-پرکتیس.webp",
+      "path": "/work/%D8%AA%D8%A7%D9%85%D9%86%DB%8C%D9%84-%D9%85%D8%AF%D8%B1%D9%86-%D9%BE%D8%B1%DA%A9%D8%AA%DB%8C%D8%B3/",
+      "published_at": null
+    },
+    {
+      "id": "work_muxp2pub_dz9fd3",
+      "slug": "پوستر-تبلیغاتی-دوغ-ابعلی",
+      "owner_role": "teacher",
+      "owner_slug": "اعلی-جوادی",
+      "owner_name": "اعلی جوادی",
+      "title": "پوستر تبلیغاتی دوغ آبعلی",
+      "image": "/assets/portfolio/thumbs/پوستر-تبلیغاتی-دوغ-ابعلی.webp",
+      "path": "/work/%D9%BE%D9%88%D8%B3%D8%AA%D8%B1-%D8%AA%D8%A8%D9%84%DB%8C%D8%BA%D8%A7%D8%AA%DB%8C-%D8%AF%D9%88%D8%BA-%D8%A7%D8%A8%D8%B9%D9%84%DB%8C/",
+      "published_at": null
+    },
+    {
+      "id": "work_muxp0dnw_c650md",
+      "slug": "تایپوگرافی-ارمین-با-تزیینات-خاص",
+      "owner_role": "teacher",
+      "owner_slug": "سبحان-جلیلی-فر",
+      "owner_name": "سبحان جلیلی فر",
+      "title": "تایپوگرافی آرمین با تزئینات خاص",
+      "image": "/assets/portfolio/thumbs/تایپوگرافی-ارمین-با-تزیینات-خاص.webp",
+      "path": "/work/%D8%AA%D8%A7%DB%8C%D9%BE%D9%88%DA%AF%D8%B1%D8%A7%D9%81%DB%8C-%D8%A7%D8%B1%D9%85%DB%8C%D9%86-%D8%A8%D8%A7-%D8%AA%D8%B2%DB%8C%DB%8C%D9%86%D8%A7%D8%AA-%D8%AE%D8%A7%D8%B5/",
+      "published_at": null
+    },
+    {
+      "id": "work_muxotoxn_t9096l",
+      "slug": "پوستر-تبلیغاتی-ایران-کولا",
+      "owner_role": "teacher",
+      "owner_slug": "امیرعلی-رمضانی",
+      "owner_name": "امیرعلی رمضانی",
+      "title": "پوستر تبلیغاتی ایران کولا",
+      "image": "/assets/portfolio/thumbs/پوستر-تبلیغاتی-ایران-کولا.webp",
+      "path": "/work/%D9%BE%D9%88%D8%B3%D8%AA%D8%B1-%D8%AA%D8%A8%D9%84%DB%8C%D8%BA%D8%A7%D8%AA%DB%8C-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%DA%A9%D9%88%D9%84%D8%A7/",
+      "published_at": null
+    },
+    {
+      "id": "work_muxosv38_3psrp1",
+      "slug": "طراحی-بسته-بندی-وافل-شکلاتی-تک-تک",
+      "owner_role": "student",
+      "owner_slug": "مهدی-صابر",
+      "owner_name": "مهدی صابر",
+      "title": "طراحی بسته‌بندی وافل شکلاتی «تک تک»",
+      "image": "/assets/portfolio/thumbs/طراحی-بسته-بندی-وافل-شکلاتی-تک-تک.webp",
+      "path": "/work/%D8%B7%D8%B1%D8%A7%D8%AD%DB%8C-%D8%A8%D8%B3%D8%AA%D9%87-%D8%A8%D9%86%D8%AF%DB%8C-%D9%88%D8%A7%D9%81%D9%84-%D8%B4%DA%A9%D9%84%D8%A7%D8%AA%DB%8C-%D8%AA%DA%A9-%D8%AA%DA%A9/",
+      "published_at": null
+    },
+    {
+      "id": "work_muwwh3ej_jb9v0p",
+      "slug": "پوستر-تبلیغاتی-پیتزا",
+      "owner_role": "teacher",
+      "owner_slug": "سید-علیرضا-روح-زمین",
+      "owner_name": "سید علیرضا روح زمین",
+      "title": "پوستر تبلیغاتی پیتزا",
+      "image": "/assets/portfolio/thumbs/پوستر-تبلیغاتی-پیتزا.webp",
+      "path": "/work/%D9%BE%D9%88%D8%B3%D8%AA%D8%B1-%D8%AA%D8%A8%D9%84%DB%8C%D8%BA%D8%A7%D8%AA%DB%8C-%D9%BE%DB%8C%D8%AA%D8%B2%D8%A7/",
+      "published_at": null
+    },
+    {
+      "id": "work_muwwatyz_zlo9ck",
+      "slug": "پوستر-تبلیغاتی-مبل",
+      "owner_role": "teacher",
+      "owner_slug": "اعلی-جوادی",
+      "owner_name": "اعلی جوادی",
+      "title": "پوستر تبلیغاتی مبل",
+      "image": "/assets/portfolio/thumbs/پوستر-تبلیغاتی-مبل.webp",
+      "path": "/work/%D9%BE%D9%88%D8%B3%D8%AA%D8%B1-%D8%AA%D8%A8%D9%84%DB%8C%D8%BA%D8%A7%D8%AA%DB%8C-%D9%85%D8%A8%D9%84/",
+      "published_at": null
+    }
+  ]
+}

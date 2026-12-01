@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /members/
+Disallow: /editor/
+Disallow: /studio/
+Sitemap: https://aesh.ir/sitemap.xml

@@ -7,8 +7,8 @@ let fallback='',signed=false,member=null;
 try{signed=sessionStorage.getItem(sk)==='1';fallback=sessionStorage.getItem(fk)||'';}catch{}
 function remember(){try{if(signed)sessionStorage.setItem(sk,'1');else sessionStorage.removeItem(sk);if(fallback)sessionStorage.setItem(fk,fallback);else sessionStorage.removeItem(fk);}catch{}}
 function clear(){signed=false;fallback='';member=null;remember();window.dispatchEvent(new Event('aesh:session'));}
-const messages={LOGIN_REQUIRED:'نشست معتبر نیست؛ دوباره وارد شوید.',INVALID_ACCOUNT_ROLE:'این حساب عضو مجاز انجمن نیست.',ACCOUNT_DISABLED:'این حساب غیرفعال است.',PROFILE_NOT_LINKED:'حساب شما هنوز به پروفایل عضو متصل نشده است.',ADMIN_ONLY:'فقط مدیر انجمن اجازه این عملیات را دارد.',NOT_OWNER:'شما مالک این اطلاعات نیستید.',WRITES_DISABLED:'ذخیره‌سازی بک‌اند هنوز فعال نشده است؛ با مدیریت تماس بگیرید.',SLUG_EXISTS:'این نامک قبلاً استفاده شده است.',INVALID_SLUG:'نامک باید از حروف، اعداد و خط تیره تشکیل شود.',INVALID_PASSWORD:'رمز اولیه باید دست‌کم ۱۲ کاراکتر باشد.',INVALID_EMAIL:'ایمیل معتبر نیست.',INVALID_TEXT:'طول یا نوع اطلاعات واردشده معتبر نیست.',IMAGE_TOO_LARGE:'حجم تصویر باید حداکثر ۵۰۰ کیلوبایت باشد.',UNSUPPORTED_IMAGE:'فقط تصاویر JPG، PNG یا WebP پذیرفته می‌شوند.',INVALID_IMAGE:'فایل تصویر معتبر نیست.',ROLE_CHANGE_NOT_ALLOWED:'تغییر نوع عضویت حساب موجود در این نسخه مجاز نیست.',PROTECTED_ADMIN:'حساب مدیریت محافظت شده است.',MEMBER_ARCHIVED:'این عضو دیگر فعال نیست.',DUPLICATE_MAPPING:'اطلاعات اتصال حساب تکراری است؛ با مدیریت تماس بگیرید.',LEVEL_MISSING:'سطح عضو هنوز تعریف نشده است.',APPWRITE_UNREACHABLE:'ارتباط بک‌اند با Appwrite برقرار نشد.',MISSING_EPHEMERAL_KEY:'مجوزهای بک‌اند هنوز اعمال نشده‌اند.',CONFIRMATION_REQUIRED:'تأیید عملیات لازم است.'};
-function err(code,status,detail){const msg=messages[code]||(/user_invalid_credentials/.test(code)?'ایمیل یا رمز عبور اشتباه است.':/user_already_exists/.test(code)?'این ایمیل قبلاً ثبت شده است.':/user_session_already_exists/.test(code)?'یک نشست دیگر فعال است؛ ابتدا از آن خارج شوید.':status===401?'ورود ناموفق است؛ ایمیل، رمز یا نشست خود را بررسی کنید.':status===403?'مجوز انجام این عملیات را ندارید.':status===429?'درخواست‌های زیادی ارسال شد؛ کمی بعد دوباره تلاش کنید.':status===409?'اطلاعات تکراری یا ناسازگار است.':'ارتباط یا عملیات سرور ناموفق بود'+(status?' ('+status+')':'')+'.');const e=new Error(msg);e.code=code;e.httpStatus=status;if(detail)e.detail=detail;return e;}
+const messages={CURRENT_SESSION_OTHER_ACCOUNT:'حساب دیگری در همین مرورگر فعال است. برای تغییر حساب، فقط از نشست این مرورگر خارج شوید.',SESSION_MISMATCH:'هویت نشست و پاسخ سرور یکسان نیست. از نشست همین مرورگر خارج شوید و دوباره وارد شوید.',SESSION_RECOVERY_FAILED:'نشست فعال این مرورگر قابل بازیابی نیست. دوباره تلاش کنید یا فقط از نشست همین مرورگر خارج شوید.',user_blocked:'این حساب غیرفعال است؛ با مدیریت تماس بگیرید.',LOGIN_REQUIRED:'نشست معتبر نیست؛ دوباره وارد شوید.',INVALID_ACCOUNT_ROLE:'این حساب عضو مجاز انجمن نیست.',ACCOUNT_DISABLED:'این حساب غیرفعال است.',PROFILE_NOT_LINKED:'حساب شما هنوز به پروفایل عضو متصل نشده است.',ADMIN_ONLY:'فقط مدیر انجمن اجازه این عملیات را دارد.',NOT_OWNER:'شما مالک این اطلاعات نیستید.',WRITES_DISABLED:'ذخیره‌سازی بک‌اند هنوز فعال نشده است؛ با مدیریت تماس بگیرید.',SLUG_EXISTS:'این نامک قبلاً استفاده شده است.',INVALID_SLUG:'نامک باید از حروف، اعداد و خط تیره تشکیل شود.',INVALID_PASSWORD:'رمز اولیه باید دست‌کم ۱۲ کاراکتر باشد.',INVALID_EMAIL:'ایمیل معتبر نیست.',INVALID_TEXT:'طول یا نوع اطلاعات واردشده معتبر نیست.',IMAGE_TOO_LARGE:'حجم تصویر باید حداکثر ۵۰۰ کیلوبایت باشد.',UNSUPPORTED_IMAGE:'فقط تصاویر JPG، PNG یا WebP پذیرفته می‌شوند.',INVALID_IMAGE:'فایل تصویر معتبر نیست.',ROLE_CHANGE_NOT_ALLOWED:'تغییر نوع عضویت حساب موجود در این نسخه مجاز نیست.',PROTECTED_ADMIN:'حساب مدیریت محافظت شده است.',MEMBER_ARCHIVED:'این عضو دیگر فعال نیست.',DUPLICATE_MAPPING:'اطلاعات اتصال حساب تکراری است؛ با مدیریت تماس بگیرید.',LEVEL_MISSING:'سطح عضو هنوز تعریف نشده است.',APPWRITE_UNREACHABLE:'ارتباط بک‌اند با Appwrite برقرار نشد.',MISSING_EPHEMERAL_KEY:'مجوزهای بک‌اند هنوز اعمال نشده‌اند.',CONFIRMATION_REQUIRED:'تأیید عملیات لازم است.'};
+function err(code,status,detail){const msg=messages[code]||(/user_invalid_credentials/.test(code)?'ایمیل یا رمز عبور اشتباه است.':/user_already_exists/.test(code)?'این ایمیل قبلاً ثبت شده است.':/user_session_already_exists/.test(code)?'نشست همین مرورگر فعال است؛ تلاش برای بازیابی آن ناموفق بود.':status===401?'ورود ناموفق است؛ ایمیل، رمز یا نشست خود را بررسی کنید.':status===403?'مجوز انجام این عملیات را ندارید.':status===429?'درخواست‌های زیادی ارسال شد؛ کمی بعد دوباره تلاش کنید.':status===409?'اطلاعات تکراری یا ناسازگار است.':'ارتباط یا عملیات سرور ناموفق بود'+(status?' ('+status+')':'')+'.');const e=new Error(msg);e.code=code;e.httpStatus=status;if(detail)e.detail=detail;return e;}
 async function call(method,path,body,options={}){
  if(!enabled)throw Error('پیکربندی Appwrite ناقص است.');
  const publicRead=options.public===true,h={'X-Appwrite-Project':project,Accept:options.blob?'image/*':'application/json'};
@@ -26,10 +26,46 @@ async function execute(path,method='GET',data){
  if(ex.responseStatusCode!==200||out.ok!==true)throw err(String(out.error||'FUNCTION_ERROR'),ex.responseStatusCode);return out;
 }
 const configured=()=>enabled,authenticated=()=>signed,needSetup=()=> 'پیکربندی Appwrite ناقص است.';
-async function login(email,password){
- try{await call('POST','/account/sessions/email',{email:String(email).trim(),password});signed=true;remember();return await myProfile(true);}catch(e){if(signed){try{await call('DELETE','/account/sessions/current');}catch{}clear();}throw e;}
+// The cookie/fallback is the actual session. A tab-local flag is never proof of login.
+// A valid session must be restored before asking Appwrite to create a new one.
+async function readAccount(){
+ let a;try{a=await call('GET','/account');}catch(e){
+  if(e.httpStatus===401&&e.code!=='user_blocked'){clear();return null;}throw e;
+ }
+ if(!a||typeof a.$id!=='string'||!a.$id||typeof a.email!=='string')throw Error('پاسخ حساب کاربری معتبر نیست.');
+ signed=true;member=null;remember();return a;
 }
-async function logout(){try{await call('DELETE','/account/sessions/current');}catch(e){if(e.httpStatus!==401)throw e;}finally{clear();}}
+const normalizeEmail=v=>String(v).trim().toLowerCase();
+async function restoreAccount(a,email){
+ if(email!==undefined&&normalizeEmail(a.email)!==normalizeEmail(email))throw err('CURRENT_SESSION_OTHER_ACCOUNT',409);
+ const p=await myProfile(true);
+ if(p?.user_id!==a.$id){member=null;throw err('SESSION_MISMATCH',409);}
+ return p;
+}
+async function restoreSession(){const a=await readAccount();return a?restoreAccount(a):null;}
+let loginPending=false;
+async function login(email,password){
+ if(loginPending)throw Error('درخواست ورود در حال بررسی است.');
+ loginPending=true;
+ try{
+  const address=String(email).trim();let a=await readAccount();
+  if(a)return await restoreAccount(a,address);
+  let conflict=false;
+  try{await call('POST','/account/sessions/email',{email:address,password});}
+  catch(e){if(e.code!=='user_session_already_exists')throw e;conflict=true;}
+  // Another tab may have signed in between the account check and the POST.
+  // Recheck identity; never silently sign out an existing account to retry.
+  a=await readAccount();
+  if(!a)throw err(conflict?'SESSION_RECOVERY_FAILED':'LOGIN_REQUIRED',401);
+  return await restoreAccount(a,address);
+ }finally{loginPending=false;}
+}
+async function logout(){
+ // Only the current browser session. Keep local state if a network error
+ // prevents the server from confirming logout; never revoke all sessions.
+ try{await call('DELETE','/account/sessions/current');}catch(e){if(e.httpStatus!==401)throw e;}
+ clear();
+}
 function media(i){return typeof i==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,35}$/.test(i)?endpoint+'/storage/buckets/'+enc(bucket)+'/files/'+enc(i)+'/view?project='+enc(project):'';}
 const publicAvatar=media, publicDirectoryPhoto=media;
 function publicWorkMedia(b,i){return b===bucket||b==='aesh-work-thumbs'?media(i):'';}
@@ -55,5 +91,5 @@ async function mutate(path,data){const r=await execute(path,'POST',data);invalid
 async function oldPublic(){throw Error('این قابلیت قدیمی هنوز به Appwrite منتقل نشده است.');}
 async function legacyPublicWorks(){return [];}
 async function rpc(name,params={}){if(name==='aesh_public_profiles'||name==='aesh_public_directory')return publicDirectory();if(name==='aesh_public_works')return publicWorks();if(name==='aesh_v6_public_profile'){const p=(await publicDirectory()).find(x=>x.role===params.p_role&&x.owner_slug===params.p_slug);return p?{profile:{rubika:p.rubika,skills:p.skills,cover_url:media(p.cover_id)},official:{rank:p.rank}}:{};}return oldPublic();}
-window.AESHCore=Object.freeze({base:endpoint,configured,authenticated,needSetup,login,logout,myProfile,publicAvatar,publicDirectoryPhoto,publicWorkMedia,publicDirectory,publicWorks,publicSnapshot,legacyPublicWorks,rpc,state,adminData,reviewImage,base64,mutate,execute,person,work,publicReviews:()=>oldPublic('aesh_public_reviews'),submitReview:(name,body,honey='')=>oldPublic('aesh_submit_review',{p_display_name:name,p_body:body,p_website:honey}),newWorkId:()=>crypto.randomUUID()});
+window.AESHCore=Object.freeze({base:endpoint,configured,authenticated,needSetup,login,logout,restoreSession,myProfile,publicAvatar,publicDirectoryPhoto,publicWorkMedia,publicDirectory,publicWorks,publicSnapshot,legacyPublicWorks,rpc,state,adminData,reviewImage,base64,mutate,execute,person,work,publicReviews:()=>oldPublic('aesh_public_reviews'),submitReview:(name,body,honey='')=>oldPublic('aesh_submit_review',{p_display_name:name,p_body:body,p_website:honey}),newWorkId:()=>crypto.randomUUID()});
 })();

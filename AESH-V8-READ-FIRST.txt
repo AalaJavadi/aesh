@@ -1,0 +1,18 @@
+AESH V8.1 - COMPLETE production repository release
+Target: https://aesh.ir | GitHub branch: main
+
+This ZIP is a complete replacement for the V8 public-site ZIP plus the release patch.
+Do not combine it with other ZIPs. Do not remove internal build directories.
+Keep your local .git folder and repository history. Back up the current repository first.
+Extract ALL contents, including hidden .github, .gitignore and .nojekyll, into the existing local repository root.
+Use GitHub Desktop to commit and push the replacement in ONE commit. Do not commit an empty repository.
+Before pushing, confirm that requirements-build.txt, CNAME, index.html, .github/workflows/aesh-production-pages.yml,
+tools/check_build_dependencies.py, tools/sync_cloud_share.py, assets/, members/, and work-view/ all exist in the root.
+The internal tools, SQL, backup, infra, content and QA sources are required for release validation and editor recovery.
+The Pages workflow publishes only the verified staged _site, not the repository root.
+Do not run SQL migrations or use old archived installation guides to reconfigure Appwrite.
+No Appwrite configuration change is needed for this GitHub packaging correction. Backend: V0.3 as previously installed.
+
+Checks are offline (mock data), not proof of live Appwrite login, live Supabase access, or a successful GitHub Pages deployment.
+Legacy Supabase public work reconciliation remains fail-closed to protect revoked/unpublished works; if that service is unavailable,
+production publishing may still stop. No private data was migrated and no security checks were disabled.

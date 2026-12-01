@@ -1,4 +1,4 @@
-name: AESH 5.0 - Public site release (Build and Deploy)
+name: AESH V8 - Verified public site release (Build and Deploy)
 
 on:
   push:
@@ -9,8 +9,8 @@ on:
 
 # Publishes only the public website and works included in the successful
 # published-only Supabase RPC response. Never runs SQL/migrations or writes DB.
-# v5 owner-directory/reviews and new image uploads remain in guarded mode until
-# the original production Supabase security setup is verified separately.
+# Appwrite handles new member/portfolio writes. Legacy Cloud reconciliation
+# remains fail-closed until archived works and media are safely migrated.
 permissions:
   contents: read
   pages: write
@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: Check out complete AESH 5.0
+      - name: Check out complete AESH V8
         uses: actions/checkout@v4
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
@@ -45,20 +45,12 @@ jobs:
         run: python tools/check_build_dependencies.py
       - name: Enforce exactly one Pages publisher and correct production domain
         run: python tools/check_production_release.py --repo .
-      - name: Verify public-only v5 upload privacy remains fail-closed
-        shell: bash
-        run: |
-          set -euo pipefail
-          python - <<'PY'
-          from pathlib import Path
-          client = Path('assets/aesh-core.js').read_text(encoding='utf-8')
-          required = ["rpc('aesh_5_work_buckets_private'", 'await requirePrivateWorkBuckets();',
-                      "'aesh-member-works','aesh-owner-works','aesh-work-thumbs'"]
-          for item in required:
-              if item not in client:
-                  raise SystemExit('FAIL: private work upload preflight missing: ' + item)
-          print('PASS: pending work uploads demand a private-bucket server check')
-          PY
+      - name: Set up Node.js 22 for offline security checks
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify Appwrite portal request routing and public filtering (offline)
+        run: node tools/test_appwrite_release.mjs
       - name: Synchronize editor ZIP fallbacks with checked-out sources
         shell: bash
         run: |
@@ -75,10 +67,6 @@ jobs:
         run: python tools/test_staged_and_archive_offline.py
       - name: Test reviewed Cloudflare HTML cutover guard (offline only)
         run: python tools/test_cloud_cutover_offline.py
-      - name: Set up Node.js 22 to test signed Access and D1 protections
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
       - name: Test Cloudflare API security against disposable SQLite and R2
         run: node --no-warnings tools/test_cloudflare_cms.mjs
       # DEFAULT: keep the proven Supabase RPC guard. The Cloudflare-only branch
@@ -176,7 +164,7 @@ jobs:
           path: _site
 
   deploy:
-    name: Deploy approved public AESH 5.0
+    name: Deploy approved public AESH V8
     needs: build
     if: ${{ needs.build.result == 'success' && github.repository == 'AalaJavadi/aesh' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest

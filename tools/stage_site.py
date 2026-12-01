@@ -15,7 +15,7 @@ TARGET.mkdir()
 SECTIONS = (
     'assets', 'members', 'about', 'courses', 'events', 'faq', 'news',
     'portfolio', 'rules', 'students', 'teachers', 'teacher', 'student', 'work',
-    'course', 'featured', 'directory-profile', 'blog',
+    'course', 'featured', 'directory-profile', 'blog', 'work-view',
 )
 TOP = ('index.html', '404.html', 'CNAME', '.nojekyll', 'sitemap.xml',
        'robots.txt', 'favicon.png', 'favicon.ico', 'sw.js')

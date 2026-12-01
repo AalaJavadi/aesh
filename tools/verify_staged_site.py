@@ -30,6 +30,8 @@ REQUIRED_ASSETS = (
     'assets/aesh-site.css', 'assets/aesh-cloud-gallery.js',
     'assets/aesh-blog.css', 'assets/aesh-cms-pages.css',
 )
+APPWRITE_REQUIRED = ('members/portal-api.js', 'members/portal.js', 'members/portal.css',
+                     'work-view/index.html', 'work-view/work-view.js', 'work-view/work-view.css')
 ROUTED_DIRS = ('teacher', 'student', 'work', 'course', 'featured')
 INTERNAL_ONLY = ('editor/index.html', 'studio/index.html',
                  'assets/aesh-editor-bridge.js','assets/aesh-editor-export.js',
@@ -53,6 +55,11 @@ def verify(source: Path, stage: Path, verbose: bool = True) -> bool:
             missing.append('source missing required file: ' + path)
         if not (stage / path).is_file():
             missing.append('artifact missing required file: ' + path)
+    config = source / 'assets/aesh-config.js'
+    if config.is_file() and 'AESH_APPWRITE_CONFIG' in config.read_text('utf-8'):
+        for path in APPWRITE_REQUIRED:
+            if not (source / path).is_file() or not (stage / path).is_file():
+                missing.append('missing required Appwrite portal/detail file: ' + path)
     for path in INTERNAL_ONLY:
         if not (source / path).is_file():
             missing.append('internal source file missing: ' + path)
@@ -125,7 +132,7 @@ def verify(source: Path, stage: Path, verbose: bool = True) -> bool:
         if (stage / name).exists():
             missing.append('artifact contains a non-public source directory: ' + name)
     # Preserve public auxiliary files only. Authoring sources are internal.
-    for name in ('directory-profile', 'members'):
+    for name in ('directory-profile', 'members', 'work-view'):
         for file in (source / name).rglob('*'):
             if file.is_file() and not (stage / file.relative_to(source)).is_file():
                 missing.append('artifact missing auxiliary page file: ' + file.relative_to(source).as_posix())

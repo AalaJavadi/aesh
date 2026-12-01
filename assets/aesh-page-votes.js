@@ -30,7 +30,7 @@
       const found=first(await api.rpc('aesh_guest_vote_summary',{p_work_key:key,p_visitor_id:id}));
       if (found) {guest=found;guestEnabled=true;}
     }catch(_){}
-    return {likes:Math.max(0,Number(base.likes)||0)+Math.max(0,Number(guest.likes)||0),dislikes:Math.max(0,Number(base.dislikes)||0)+Math.max(0,Number(guest.dislikes)||0),mine:api.authenticated() ? Number(base.my_vote)||0 : Number(guest.my_vote)||0,enabled:api.authenticated()||guestEnabled};
+    return {likes:Math.max(0,Number(base.likes)||0)+Math.max(0,Number(guest.likes)||0),dislikes:Math.max(0,Number(base.dislikes)||0)+Math.max(0,Number(guest.dislikes)||0),mine:false /* legacy public guest voting only */ ? Number(base.my_vote)||0 : Number(guest.my_vote)||0,enabled:false /* legacy public guest voting only */||guestEnabled};
   }
   async function refresh() {
     const t=await totals();
@@ -48,7 +48,7 @@
     pending=true;buttons.forEach(x=>x.disabled=true);status.textContent='در حال ثبت رأی…';
     const vote=Number(button.dataset.vote), next=Number(root.dataset.mine)===vote ? 0 : vote;
     try{
-      if(api.authenticated())await api.rpc('aesh_set_vote',{p_work_key:key,p_vote:next},true);
+      if(false /* legacy public guest voting only */)await api.rpc('aesh_set_vote',{p_work_key:key,p_vote:next},true);
       else await api.rpc('aesh_guest_set_vote',{p_work_key:key,p_visitor_id:visitorId(),p_vote:next});
       await refresh();
     }catch(error){status.textContent='رأی ثبت نشد. لطفاً دوباره تلاش کنید.';buttons.forEach(x=>x.disabled=false);}

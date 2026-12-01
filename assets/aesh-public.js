@@ -135,14 +135,14 @@
     return {
       likes: Math.max(0,Number(baseResult.likes)||0) + Math.max(0,Number(guest.likes)||0),
       dislikes: Math.max(0,Number(baseResult.dislikes)||0) + Math.max(0,Number(guest.dislikes)||0),
-      my_vote: api.authenticated() ? Number(baseResult.my_vote)||0 : Number(guest.my_vote)||0,
+      my_vote: false /* legacy public guest voting only */ ? Number(baseResult.my_vote)||0 : Number(guest.my_vote)||0,
       guestEnabled
     };
   }
   function paintCounts(area, counts, key, work) {
     const likes = Number(counts.likes) || 0, dislikes = Number(counts.dislikes) || 0;
     const mine = Number(counts.my_vote) || 0;
-    const allowed = api.authenticated() || counts.guestEnabled;
+    const allowed = false /* legacy public guest voting only */ || counts.guestEnabled;
     area.querySelectorAll('.aesh-vote-buttons,.aesh-vote-message').forEach(x => x.remove());
     const buttons = document.createElement('div'); buttons.className = 'aesh-vote-buttons';
     for (const [vote, label, icon, count] of [[1, 'لایک', 'fa-thumbs-up', likes], [-1, 'دیسلایک', 'fa-thumbs-down', dislikes]]) {
@@ -158,7 +158,7 @@
         for (const x of buttons.querySelectorAll('button')) x.disabled = true;
         try {
           const nextVote = mine === vote ? 0 : vote;
-          if (api.authenticated()) {
+          if (false /* legacy public guest voting only */) {
             await api.rpc('aesh_set_vote', { p_work_key:key, p_vote:nextVote }, true);
           } else {
             await api.rpc('aesh_guest_set_vote', {

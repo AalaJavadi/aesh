@@ -1,314 +1,62 @@
-/* AESH v3.25: Supabase Auth + protected RPC adapter.
-   Passwords never appear in site files. Refresh sessions persist locally until logout.
-   Persisted tokens can be read by JavaScript on this origin; keep the site's CSP tight.
-*/
-(function () {
-  'use strict';
-  const config = window.AESH_SUPABASE_CONFIG || {};
-  const url = String(config.url || '').trim().replace(/\/+$/, '');
-  const publicKey = String(config.publishableKey || '').trim();
-  const enabled = /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url) && /^(sb_publishable_|eyJ)[a-z0-9_.-]{12,}$/i.test(publicKey);
-  const storageKey = 'aesh:auth-session:v320';
-  let session = null;
-  let member = null;
-  let renewing = null;
-  // Try localStorage first, then older sessionStorage values from the previous release.
-  let remembered = null;
-  try { remembered = localStorage.getItem(storageKey); } catch (_) {}
-  if (!remembered) try { remembered = sessionStorage.getItem(storageKey); } catch (_) {}
-  try { session = remembered ? JSON.parse(remembered) : null; } catch (_) { session = null; }
-  if (session && session.refresh_token) try { localStorage.setItem(storageKey, JSON.stringify(session)); } catch (_) {}
-  try { sessionStorage.removeItem(storageKey); } catch (_) {}
-  window.addEventListener('storage', event => {
-    if (event.key !== storageKey) return;
-    try { session = event.newValue ? JSON.parse(event.newValue) : null; }
-    catch (_) { session = null; }
-    member = null;
-    window.dispatchEvent(new Event('aesh:session'));
-  });
-  function alertError(payload, status) {
-    const text = String((payload && (payload.error_description || payload.msg || payload.message || payload.error)) || 'خطای ارتباط با سرور').slice(0, 160);
-    if (/invalid login credentials/i.test(text)) return 'ایمیل یا رمز عبور اشتباه است.';
-    if (/email not confirmed/i.test(text)) return 'ایمیل حساب تأیید نشده است.';
-    if (/jwt expired|invalid jwt|session expired/i.test(text)) return 'نشست شما منقضی شده است؛ دوباره وارد شوید.';
-    if (/row-level security|permission denied/i.test(text)) return 'مجوز این عملیات را ندارید.';
-    return 'خطای سرور (' + status + '): ' + text;
-  }
-  function save(next) {
-    session = next;
-    member = null;
-    try {
-      if (next) localStorage.setItem(storageKey, JSON.stringify(next));
-      else localStorage.removeItem(storageKey);
-      sessionStorage.removeItem(storageKey);
-    } catch (_) {
-      // Non-persistent fallback for browsers that block localStorage.
-      try { if (next) sessionStorage.setItem(storageKey, JSON.stringify(next));
-            else sessionStorage.removeItem(storageKey); } catch (_) {}
-    }
-    window.dispatchEvent(new Event('aesh:session'));
-  }
-  function configured() { return enabled; }
-  function needSetup() { return 'اتصال دیتابیس هنوز تنظیم نشده؛ مدیر باید فایل assets/aesh-config.js را تکمیل کند.'; }
-  function authenticated() { return !!(session && session.access_token); }
-  async function renew() {
-    if (renewing) return renewing;
-    if (!session || !session.refresh_token) throw new Error('لطفاً دوباره وارد شوید.');
-    renewing = (async () => {
-      const response = await fetch(url + '/auth/v1/token?grant_type=refresh_token', {
-        method: 'POST', mode: 'cors', cache: 'no-store',
-        headers: { 'apikey': publicKey, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ refresh_token: session.refresh_token })
-      });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok || !data.access_token) { save(null); throw new Error(alertError(data, response.status)); }
-      save({ ...data, expires_at: Math.floor(Date.now() / 1000) + Number(data.expires_in || 3600) });
-      return session;
-    })().finally(() => { renewing = null; });
-    return renewing;
-  }
-  const publicReadOnlyRpc = new Set(['aesh_public_works','aesh_public_profiles','aesh_public_directory','aesh_public_reviews']);
-  async function call(path, options = {}, privateCall = false, retry = false) {
-    if (!enabled) throw new Error(needSetup());
-    if (privateCall && !authenticated()) throw new Error('برای این بخش باید وارد حساب شوید.');
-    // Anonymous public-only RPC reads must not wait for refresh of a saved login.
-    // Never apply this timeout or anonymous path to private reads or writes.
-    const publicRpcName = /^\/rest\/v1\/rpc\/(aesh_[a-z0-9_]+)$/.exec(path)?.[1];
-    const publicRead = !privateCall && options.method === 'POST' && publicReadOnlyRpc.has(publicRpcName);
-    if (!publicRead && authenticated() && (!session.expires_at || session.expires_at < Math.floor(Date.now() / 1000) + 90)) await renew();
-    const headers = new Headers(options.headers || {});
-    headers.set('apikey', publicKey);
-    if (!publicRead && authenticated()) headers.set('Authorization', 'Bearer ' + session.access_token);
-    if (options.json !== undefined) { headers.set('Content-Type', 'application/json'); options.body = JSON.stringify(options.json); }
-    // Only the strictly whitelisted, non-mutating public RPCs have bounded waits.
-    const controller = publicRead ? new AbortController() : null;
-    const timer = controller ? setTimeout(() => controller.abort(), 4200) : null;
-    let response, result;
-    try {
-      response = await fetch(url + path, { ...options, mode: 'cors', cache: 'no-store', headers,
-        ...(controller ? { signal: controller.signal } : {}) });
-      const type = response.headers.get('content-type') || '';
-      result = type.includes('json') ? await response.json().catch(() => ({})) : await response.text();
-    } catch (error) {
-      if (controller?.signal.aborted) throw new Error('پاسخ اطلاعات عمومی آنلاین به‌موقع نرسید؛ محتوای آماده سایت همچنان در دسترس است.');
-      throw error;
-    } finally { if (timer !== null) clearTimeout(timer); }
-    if (!response.ok) {
-      if (response.status === 401 && privateCall && !retry && authenticated()) {
-        await renew(); return call(path, options, privateCall, true);
-      }
-      const error = new Error(alertError(result, response.status));
-      error.httpStatus = response.status;
-      throw error;
-    }
-    return result;
-  }
-  async function rpc(name, params = {}, privateCall = false) {
-    return call('/rest/v1/rpc/' + name, { method: 'POST', json: params }, privateCall);
-  }
-  async function login(email, password) {
-    if (!enabled) throw new Error(needSetup());
-    const response = await fetch(url + '/auth/v1/token?grant_type=password', {
-      method: 'POST', mode: 'cors', cache: 'no-store',
-      headers: { 'apikey': publicKey, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: String(email || '').trim(), password: String(password || '') })
-    });
-    const result = await response.json().catch(() => ({}));
-    if (!response.ok || !result.access_token || !result.refresh_token) throw new Error(alertError(result, response.status));
-    save({ ...result, expires_at: Math.floor(Date.now() / 1000) + Number(result.expires_in || 3600) });
-    try {
-      const person = await myProfile();
-      if (!person) { save(null); throw new Error('حساب شما برای ویرایش پروفایل در AESH فعال نشده است.'); }
-      return person;
-    } catch (error) { save(null); throw error; }
-  }
-  async function myProfile(force = false) {
-    if (!authenticated()) return null;
-    if (member && !force) return member;
-    const list = await rpc('aesh_my_profile', {}, true);
-    member = Array.isArray(list) && list.length ? list[0] : null;
-    if (!member) { save(null); return null; }
-    return member;
-  }
-  async function logout() {
-    if (authenticated()) {
-      // Revokes the refresh token where possible; current page is logged out either way.
-      await call('/auth/v1/logout', { method: 'POST' }, true).catch(() => undefined);
-    }
-    save(null);
-  }
-  async function saveBioAndAvatar(bio, avatarPath) {
-    const result = await rpc('aesh_save_my_profile', { p_bio: String(bio), p_avatar_path: avatarPath || null }, true);
-    member = null;
-    return Array.isArray(result) ? result[0] : result;
-  }
-  function publicAvatar(path, timestamp) {
-    if (!enabled || !/^([0-9a-f]{8}-[0-9a-f-]{27,})\/avatar\.webp$/i.test(String(path || ''))) return '';
-    const src = url + '/storage/v1/object/public/aesh-avatars/' + String(path).split('/').map(encodeURIComponent).join('/');
-    return src + (timestamp ? '?v=' + encodeURIComponent(String(timestamp)) : '');
-  }
-  async function uploadAvatar(blob) {
-    const m = await myProfile(true);
-    if (!m || !blob || blob.type !== 'image/webp' || blob.size < 1 || blob.size >= 100000) throw new Error('عکس پروفایل باید WebP و کمتر از ۱۰۰ کیلوبایت باشد.');
-    const path = m.id + '/avatar.webp';
-    await call('/storage/v1/object/aesh-avatars/' + path, {
-      method: 'POST', body: blob,
-      headers: { 'Content-Type': 'image/webp', 'x-upsert': 'true', 'cache-control': '300' }
-    }, true);
-    return path;
-  }
-  // Work uploads are individually authorized at Supabase Storage AND by SQL RPC.
-  // No service_role secret, password or hash is shipped to this browser.
-  const uuidShape = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-  const validImageTypes = Object.freeze({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' });
-  function newWorkId() {
-    if (typeof crypto === 'undefined' || !crypto.getRandomValues) throw new Error('برای آپلود به یک مرورگر به‌روز با HTTPS نیاز دارید.');
-    if (crypto.randomUUID) return crypto.randomUUID();
-    const a = crypto.getRandomValues(new Uint8Array(16));
-    a[6] = (a[6] & 15) | 64; a[8] = (a[8] & 63) | 128;
-    const s = Array.from(a, x => x.toString(16).padStart(2, '0')).join('');
-    return s.slice(0,8) + '-' + s.slice(8,12) + '-' + s.slice(12,16) + '-' + s.slice(16,20) + '-' + s.slice(20);
-  }
-  function canUploadImage(file, isOwner) {
-    const limit = 99999;
-    if (!file || !validImageTypes[file.type] || !file.size || file.size > limit) {
-      throw new Error('تصویر آپلودی نهایی باید JPG، PNG یا WebP و کمتر از ۱۰۰٬۰۰۰ بایت باشد.');
-    }
-    return validImageTypes[file.type];
-  }
-  // New object uploads use the smallest necessary request header set. The previous
-  // cache-control and x-upsert:false headers were redundant, increased the CORS
-  // preflight header set, and could be rejected by some Storage gateways.
-  // Repeating a POST after a transport failure is safe here because every work ID
-  // is a fresh UUID; if the first POST succeeded but its response was lost,
-  // Supabase replies "already exists" and we can continue with that object.
-  function isTransportFailure(error) {
-    return error instanceof TypeError || /failed to fetch|networkerror|load failed|network request failed/i.test(String(error && error.message || ''));
-  }
-  let privacyPreflightAt = 0;
-  async function requirePrivateWorkBuckets() {
-    if (Date.now() - privacyPreflightAt < 30000) return;
-    const result = await rpc('aesh_5_work_buckets_private', {}, true);
-    if (result !== true) throw new Error('ارسال تصویر تا تکمیل تنظیمات امنیتی Storage آزمایشی متوقف است.');
-    privacyPreflightAt = Date.now();
-  }
-  async function uploadNewObject(bucket, path, blob) {
-    if (['aesh-member-works','aesh-owner-works','aesh-work-thumbs'].includes(bucket)) {
-      await requirePrivateWorkBuckets();
-    }
-    let uncertainFirstAttempt = false;
-    for (let attempt = 0; attempt < 3; attempt++) {
-      try {
-        await call('/storage/v1/object/' + bucket + '/' + path, {
-          method: 'POST', body: blob,
-          headers: { 'Content-Type': blob.type }
-        }, true);
-        return;
-      } catch (error) {
-        const message = String(error && error.message || '');
-        if (uncertainFirstAttempt && (error.httpStatus === 400 || error.httpStatus === 409)
-            && /already exists|asset already exists|duplicate/i.test(message)) return;
-        if (!isTransportFailure(error)) throw error;
-        if (attempt === 2) {
-          throw new Error('ارتباط با فضای ذخیره‌سازی تصاویر بعد از چند تلاش برقرار نشد. درخواست به سرور نرسیده یا پاسخ آن توسط شبکه یا مرورگر مسدود شده است.');
-        }
-        uncertainFirstAttempt = true;
-        await new Promise(resolve => setTimeout(resolve, attempt === 0 ? 500 : 1100));
-      }
-    }
-  }
-  async function uploadWorkImage(file, id, isOwner) {
-    const extension = canUploadImage(file, isOwner);
-    if (!uuidShape.test(id)) throw new Error('شناسه آپلود معتبر نیست.');
-    const person = await myProfile();
-    if (!person || (isOwner ? person.role !== 'owner' : !['teacher','student'].includes(person.role))) throw new Error('مجوز آپلود برای این حساب وجود ندارد.');
-    const bucket = isOwner ? 'aesh-owner-works' : 'aesh-member-works';
-    const path = person.id + '/' + id + '.' + extension;
-    await uploadNewObject(bucket, path, file);
-    return path;
-  }
-  async function uploadWorkThumb(blob, id) {
-    if (!uuidShape.test(id) || !blob || blob.type !== 'image/webp' || !blob.size || blob.size >= 100000) {
-      throw new Error('تصویر بندانگشتی باید WebP و کمتر از ۱۰۰ کیلوبایت باشد.');
-    }
-    const person = await myProfile();
-    if (!person) throw new Error('حساب مجاز پیدا نشد.');
-    const path = person.id + '/' + id + '.webp';
-    await uploadNewObject('aesh-work-thumbs', path, blob);
-    return path;
-  }
-  const objPath = /^[0-9a-f]{8}-[0-9a-f-]{27,}\/([0-9a-f-]{36})\.(png|jpg|webp)$/i;
-  function publicWorkMedia(bucket, path) {
-    if (!enabled || !['aesh-member-works','aesh-owner-works','aesh-work-thumbs'].includes(bucket)) return '';
-    if (!objPath.test(String(path || ''))) return '';
-    if (bucket === 'aesh-work-thumbs' && !String(path).endsWith('.webp')) return '';
-    // Authenticated Storage URLs cannot serve <img> tags with a bearer header.
-    // The public Edge gateway checks the published-works RPC BEFORE proxying bytes;
-    // pending objects have no public URL, even if their UUID is known.
-    return url + '/functions/v1/aesh-approved-media/' + bucket + '/' + String(path).split('/').map(encodeURIComponent).join('/');
-  }
-  async function publicWorks() { return rpc('aesh_public_works'); }
-  async function myWorks() { return rpc('aesh_my_works', {}, true); }
-  async function ownerQueue() { return rpc('aesh_owner_work_queue', {}, true); }
-  async function submitMyWork(title, description, path, thumb) {
-    return rpc('aesh_submit_my_work', { p_title:title, p_description:description, p_object_path:path, p_thumb_path:thumb }, true);
-  }
-  async function ownerSubmitWork(title, description, path, thumb, role, slugOwner, slug) {
-    return rpc('aesh_owner_submit_work', {
-      p_title:title,p_description:description,p_object_path:path,p_thumb_path:thumb,
-      p_owner_role:role,p_owner_slug:slugOwner,p_slug:slug || null
-    }, true);
-  }
-  async function ownerManageWork(id, status, slug) {
-    if (!uuidShape.test(id)) throw new Error('شناسه اثر معتبر نیست.');
-    return rpc('aesh_owner_manage_work', { p_work_id:id,p_status:status,p_slug:slug || null }, true);
-  }
-  // Review media must be fetched WITH the authenticated manager token; never
-  // expose an unauthenticated signed URL for a pending submission.
-  async function reviewImage(item,small=false) {
-    const person=await myProfile(true);
-    if(!person||person.role!=='owner')throw new Error('فقط مدیر مجاز می‌تواند تصویر را ببیند.');
-    const bucket=small?'aesh-work-thumbs':String(item.bucket_id||'');
-    const path=String(small?item.thumb_path:item.object_path||'');
-    if(!['aesh-member-works','aesh-owner-works','aesh-work-thumbs'].includes(bucket)||!objPath.test(path))
-      throw new Error('مسیر تصویر برای پیش‌نمایش نامعتبر است.');
-    if(small&&!path.endsWith('.webp'))throw new Error('نوع تصویر بندانگشتی معتبر نیست.');
-    if(session.expires_at<Math.floor(Date.now()/1000)+90)await renew();
-    const res=await fetch(url+'/storage/v1/object/authenticated/'+bucket+'/'+path.split('/').map(encodeURIComponent).join('/'),
-      {headers:{'apikey':publicKey,'Authorization':'Bearer '+session.access_token},cache:'no-store'});
-    if(!res.ok)throw new Error('سرور به تصویر مجوز نداد (HTTP '+res.status+'). سیاست Storage باید بررسی شود.');
-    const blob=await res.blob();
-    if(!['image/webp','image/jpeg','image/png'].includes(blob.type)||!blob.size||blob.size>20*1024*1024)
-      throw new Error('محتوای تصویر معتبر نیست.');
-    return blob;
-  }
-  async function publicDirectory(){return rpc('aesh_public_directory');}
-  async function ownerDirectory(){return rpc('aesh_owner_directory',{},true);}
-  async function ownerSaveDirectory(values){return rpc('aesh_owner_save_directory',values,true);}
-  async function uploadDirectoryPhoto(blob,identifier){
-    const person=await myProfile(true);
-    if(!person||person.role!=='owner')throw new Error('فقط مدیر می‌تواند تصویر عضو جدید را بارگذاری کند.');
-    if(!uuidShape.test(String(identifier))||!blob||blob.type!=='image/webp'||blob.size>=100000||!blob.size)
-      throw new Error('تصویر نهایی باید WebP و کمتر از ۱۰۰٬۰۰۰ بایت باشد.');
-    // No overwrite: a fresh immutable UUID per upload needs only Storage INSERT.
-    // The directory record changes its image_path only AFTER this POST succeeds.
-    const path=newWorkId()+'.webp';
-    await uploadNewObject('aesh-directory',path,blob);
-    return path;
-  }
-  function publicDirectoryPhoto(path){
-    return enabled&&uuidShape.test(String(path||'').replace(/\.webp$/,''))&&String(path).endsWith('.webp')?
-     url+'/storage/v1/object/public/aesh-directory/'+encodeURIComponent(path):'';
-  }
-  async function submitReview(name,body,honey=''){return rpc('aesh_submit_review',{p_display_name:name,p_body:body,p_website:honey});}
-  async function publicReviews(){return rpc('aesh_public_reviews');}
-  async function ownerReviews(){return rpc('aesh_owner_reviews',{},true);}
-  async function moderateReview(id,status){return rpc('aesh_owner_moderate_review',{p_review_id:id,p_status:status},true);}
-  window.AESHCore = Object.freeze({
-    configured, needSetup, authenticated, login, logout, myProfile, saveBioAndAvatar,
-    publicAvatar, uploadAvatar, rpc, base: url,
-    newWorkId, canUploadImage, uploadWorkImage, uploadWorkThumb, publicWorkMedia,
-    publicWorks, myWorks, ownerQueue, submitMyWork, ownerSubmitWork, ownerManageWork,
-    reviewImage,publicDirectory,ownerDirectory,ownerSaveDirectory,uploadDirectoryPhoto,publicDirectoryPhoto,submitReview,publicReviews,ownerReviews,moderateReview
-  });
+/* AESH Appwrite provider. Public reads use row/file permissions; private operations use the existing protected Function. */
+(function(){'use strict';
+const cfg=window.AESH_APPWRITE_CONFIG||{},endpoint=cfg.endpoint,project=cfg.project,db=cfg.database,bucket=cfg.bucket,fn=cfg.functionId,enc=encodeURIComponent;
+const enabled=endpoint==='https://fra.cloud.appwrite.io/v1'&&!!project&&!!db&&!!bucket&&!!fn;
+const sk='aesh:appwrite:session:v1',fk='aesh:appwrite:fallback:v1';
+let fallback='',signed=false,member=null;
+try{signed=sessionStorage.getItem(sk)==='1';fallback=sessionStorage.getItem(fk)||'';}catch{}
+function remember(){try{if(signed)sessionStorage.setItem(sk,'1');else sessionStorage.removeItem(sk);if(fallback)sessionStorage.setItem(fk,fallback);else sessionStorage.removeItem(fk);}catch{}}
+function clear(){signed=false;fallback='';member=null;remember();window.dispatchEvent(new Event('aesh:session'));}
+const messages={LOGIN_REQUIRED:'نشست معتبر نیست؛ دوباره وارد شوید.',INVALID_ACCOUNT_ROLE:'این حساب عضو مجاز انجمن نیست.',ACCOUNT_DISABLED:'این حساب غیرفعال است.',PROFILE_NOT_LINKED:'حساب شما هنوز به پروفایل عضو متصل نشده است.',ADMIN_ONLY:'فقط مدیر انجمن اجازه این عملیات را دارد.',NOT_OWNER:'شما مالک این اطلاعات نیستید.',WRITES_DISABLED:'ذخیره‌سازی بک‌اند هنوز فعال نشده است؛ با مدیریت تماس بگیرید.',SLUG_EXISTS:'این نامک قبلاً استفاده شده است.',INVALID_SLUG:'نامک باید از حروف، اعداد و خط تیره تشکیل شود.',INVALID_PASSWORD:'رمز اولیه باید دست‌کم ۱۲ کاراکتر باشد.',INVALID_EMAIL:'ایمیل معتبر نیست.',INVALID_TEXT:'طول یا نوع اطلاعات واردشده معتبر نیست.',IMAGE_TOO_LARGE:'حجم تصویر باید حداکثر ۵۰۰ کیلوبایت باشد.',UNSUPPORTED_IMAGE:'فقط تصاویر JPG، PNG یا WebP پذیرفته می‌شوند.',INVALID_IMAGE:'فایل تصویر معتبر نیست.',ROLE_CHANGE_NOT_ALLOWED:'تغییر نوع عضویت حساب موجود در این نسخه مجاز نیست.',PROTECTED_ADMIN:'حساب مدیریت محافظت شده است.',MEMBER_ARCHIVED:'این عضو دیگر فعال نیست.',DUPLICATE_MAPPING:'اطلاعات اتصال حساب تکراری است؛ با مدیریت تماس بگیرید.',LEVEL_MISSING:'سطح عضو هنوز تعریف نشده است.',APPWRITE_UNREACHABLE:'ارتباط بک‌اند با Appwrite برقرار نشد.',MISSING_EPHEMERAL_KEY:'مجوزهای بک‌اند هنوز اعمال نشده‌اند.',CONFIRMATION_REQUIRED:'تأیید عملیات لازم است.'};
+function err(code,status,detail){const msg=messages[code]||(/user_invalid_credentials/.test(code)?'ایمیل یا رمز عبور اشتباه است.':/user_already_exists/.test(code)?'این ایمیل قبلاً ثبت شده است.':/user_session_already_exists/.test(code)?'یک نشست دیگر فعال است؛ ابتدا از آن خارج شوید.':status===401?'ورود ناموفق است؛ ایمیل، رمز یا نشست خود را بررسی کنید.':status===403?'مجوز انجام این عملیات را ندارید.':status===429?'درخواست‌های زیادی ارسال شد؛ کمی بعد دوباره تلاش کنید.':status===409?'اطلاعات تکراری یا ناسازگار است.':'ارتباط یا عملیات سرور ناموفق بود'+(status?' ('+status+')':'')+'.');const e=new Error(msg);e.code=code;e.httpStatus=status;if(detail)e.detail=detail;return e;}
+async function call(method,path,body,options={}){
+ if(!enabled)throw Error('پیکربندی Appwrite ناقص است.');
+ const publicRead=options.public===true,h={'X-Appwrite-Project':project,Accept:options.blob?'image/*':'application/json'};
+ if(body!==undefined)h['Content-Type']='application/json';if(!publicRead&&fallback)h['X-Fallback-Cookies']=fallback;
+ let r;try{r=await fetch(endpoint+path,{method,headers:h,credentials:publicRead?'omit':'include',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(options.timeout|| (publicRead?6500:35000)),...(body===undefined?{}:{body:JSON.stringify(body)})});}catch(e){throw Error(publicRead?'دریافت اطلاعات آنلاین ممکن نیست.':'ارتباط با Appwrite برقرار نشد؛ اینترنت، دامنه‌های مجاز و اتصال را بررسی کنید.');}
+ if(!publicRead){const f=r.headers.get('X-Fallback-Cookies');if(f!==null){fallback=f;remember();}}
+ if(r.status===204)return null;
+ if(r.ok&&options.blob)return r.blob();
+ const data=await r.json().catch(()=>({}));if(!r.ok)throw err(String(data.type||'HTTP_'+r.status),r.status);return data;
+}
+async function execute(path,method='GET',data){
+ const ex=await call('POST','/functions/'+enc(fn)+'/executions',{async:false,path,method,...(data===undefined?{}:{body:JSON.stringify(data),headers:{'content-type':'application/json'}})});
+ if(ex.status!=='completed')throw Error('اجرای بک‌اند کامل نشد. اگر عملیات ثبت بود، قبل از تلاش دوباره فهرست را بررسی کنید.');
+ let out;try{out=JSON.parse(ex.responseBody);}catch{throw Error('پاسخ بک‌اند معتبر نیست.');}
+ if(ex.responseStatusCode!==200||out.ok!==true)throw err(String(out.error||'FUNCTION_ERROR'),ex.responseStatusCode);return out;
+}
+const configured=()=>enabled,authenticated=()=>signed,needSetup=()=> 'پیکربندی Appwrite ناقص است.';
+async function login(email,password){
+ try{await call('POST','/account/sessions/email',{email:String(email).trim(),password});signed=true;remember();return await myProfile(true);}catch(e){if(signed){try{await call('DELETE','/account/sessions/current');}catch{}clear();}throw e;}
+}
+async function logout(){try{await call('DELETE','/account/sessions/current');}catch(e){if(e.httpStatus!==401)throw e;}finally{clear();}}
+function media(i){return typeof i==='string'&&/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,35}$/.test(i)?endpoint+'/storage/buckets/'+enc(bucket)+'/files/'+enc(i)+'/view?project='+enc(project):'';}
+const publicAvatar=media, publicDirectoryPhoto=media;
+function publicWorkMedia(b,i){if(b===bucket||b==='aesh-work-thumbs'&&/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,35}$/.test(String(i||'')))return media(i);if(!['aesh-member-works','aesh-owner-works','aesh-work-thumbs'].includes(b)||! /^[0-9a-f]{8}-[0-9a-f-]{27,}\/[0-9a-f-]{36}\.(png|jpg|webp)$/i.test(String(i||'')))return '';return window.AESH_LEGACY_PUBLIC.url+'/functions/v1/aesh-approved-media/'+b+'/'+String(i).split('/').map(enc).join('/');}
+
+function person(p,l,u){if(!p&&!u)return null;return {id:p?.$id||null,role:u?.role||l?.role||'',owner_slug:p?.slug||'',display_name:p?.name||u?.name||'عضو انجمن',bio:p?.bio??null,avatar_path:p?.avatar_id||null,image_path:p?.avatar_id||null,cover_id:p?.cover_id||null,rubika:p?.rubika||'',skills:p?.skills||'',specialty:p?.specialty||'',rank:l?.rank||'',user_id:p?.user_id||u?.id||null,updated_at:p?.$updatedAt||null,extra:{rank:l?.rank||''}};}
+function work(w,p){return {id:w.$id,slug:w.slug,title:w.title,description:w.description||'',status:w.status,owner_role:p?.role||'',owner_slug:p?.owner_slug||'',owner_name:p?.display_name||'',profile_id:w.profile_id,bucket_id:bucket,object_path:w.image_id,thumb_path:w.image_id,created_at:w.$createdAt,published_at:w.published_at||null};}
+const metricLabels={skill:'مهارت تخصصی',creativity:'خلاقیت',quality:'کیفیت آثار',activity:'فعالیت در انجمن',ethics:'اخلاق حرفه‌ای',progress:'پیشرفت فردی'};
+function evaluation(r,p){return {id:r.$id,role:p?.role,slug:p?.owner_slug,created_at:r.$createdAt,reason:r.reason,scores:Object.entries(metricLabels).map(([key,label])=>({key,label,value:r[key]}))};}
+async function myProfile(force=false){if(!signed)return null;if(member&&!force)return member;const r=await execute('/me');if(!r.user||!['admin','teacher','student'].includes(r.user.role))throw err('INVALID_ACCOUNT_ROLE',403);if(!r.profile&&r.user.role!=='admin')throw err('PROFILE_NOT_LINKED',409);member=person(r.profile,r.level,r.user);return member;}
+const query=(method,attribute,values)=>JSON.stringify({method,...(attribute?{attribute}:{}),...(values?{values}:{})});
+async function allPublic(table){const out=[];let cursor;for(let i=0;i<20;i++){const params=new URLSearchParams();params.append('queries[]',query('limit',null,[100]));if(cursor)params.append('queries[]',query('cursorAfter',null,[cursor]));const r=await call('GET','/tablesdb/'+enc(db)+'/tables/'+enc(table)+'/rows?'+params,undefined,{public:true});if(!Array.isArray(r.rows))throw Error('داده‌های دریافتی معتبر نیستند.');out.push(...r.rows);if(r.rows.length<100)return out;cursor=r.rows.at(-1).$id;}throw Error('تعداد رکوردهای عمومی بیش از ظرفیت این نسخه است.');}
+let cache=null,cacheAt=0;
+function publicSnapshot(force=false){if(force||!cache||Date.now()-cacheAt>20000){cacheAt=Date.now();cache=Promise.all([allPublic('profiles'),allPublic('member_levels'),allPublic('works')]).then(([ps,ls,ws])=>{const levels=new Map(ls.map(l=>[l.profile_id,l])),people=ps.map(p=>person(p,levels.get(p.$id))).filter(p=>['teacher','student','admin'].includes(p.role));const map=new Map(people.map(p=>[p.id,p]));return {people,works:ws.filter(w=>w.status==='published'&&map.has(w.profile_id)).map(w=>work(w,map.get(w.profile_id)))};}).catch(e=>{cache=null;throw e;});}return cache;}
+async function publicDirectory(){return (await publicSnapshot()).people.filter(p=>p.role!=='admin').map(({user_id,...p})=>p);}
+async function publicWorks(){return (await publicSnapshot()).works;}
+async function state(){const r=await execute('/state'),p=person(r.profile,r.level,r.user);return {profile:p,works:(r.works||[]).map(w=>work(w,p)),evaluations:(r.evaluations||[]).map(x=>evaluation(x,p)),level:r.level};}
+async function adminData(){const r=await execute('/admin/list'),levels=new Map(r.levels.map(l=>[l.profile_id,l])),members=r.members.map(p=>person(p,levels.get(p.$id))),map=new Map(members.map(p=>[p.id,p]));return {members:members.filter(p=>['teacher','student'].includes(p.role)),allMembers:members,works:r.works.map(w=>work(w,map.get(w.profile_id))),legacy:false};}
+async function reviewImage(w){if(!w?.object_path)throw Error('تصویر موجود نیست.');return call('GET','/storage/buckets/'+enc(bucket)+'/files/'+enc(w.object_path)+'/view',undefined,{blob:true});}
+async function base64(blob){if(!(blob instanceof Blob)||!blob.size||blob.size>500000)throw err('IMAGE_TOO_LARGE',413);const u=new Uint8Array(await blob.arrayBuffer());let s='';for(let i=0;i<u.length;i+=16384)s+=String.fromCharCode(...u.subarray(i,i+16384));return btoa(s);}
+function invalidate(){cache=null;member=null;}
+async function mutate(path,data){const r=await execute(path,'POST',data);invalidate();return r;}
+// Do not send Appwrite sessions/identities to the old provider. Only legacy public features outside the member/works migration.
+const legacy=window.AESH_LEGACY_PUBLIC||{};
+const legacyAllowed=new Set(['aesh_public_reviews','aesh_submit_review','aesh_v6_apply','aesh_vote_summary','aesh_guest_vote_summary','aesh_guest_set_vote','aesh_public_works']);
+async function oldPublic(name,params={}){if(!legacyAllowed.has(name))throw Error('این عملیات قدیمی به Appwrite منتقل نشده است.');const r=await fetch(legacy.url+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:legacy.publishableKey,'Content-Type':'application/json'},body:JSON.stringify(params),credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(4500)});if(!r.ok)throw Error('سرویس عمومی قدیمی فعلاً در دسترس نیست.');return r.json();}
+let oldWorksCache=null,oldWorksAt=0;
+function legacyPublicWorks(){if(!oldWorksCache||Date.now()-oldWorksAt>60000){oldWorksAt=Date.now();oldWorksCache=oldPublic('aesh_public_works').then(rows=>{if(!Array.isArray(rows))throw Error('پاسخ آرشیو معتبر نیست.');return rows;}).catch(e=>{oldWorksCache=null;throw e;});}return oldWorksCache;}
+async function rpc(name,params={}){if(name==='aesh_public_profiles'||name==='aesh_public_directory')return publicDirectory();if(name==='aesh_public_works')return publicWorks();if(name==='aesh_v6_public_profile'){const p=(await publicDirectory()).find(x=>x.role===params.p_role&&x.owner_slug===params.p_slug);return p?{profile:{rubika:p.rubika,skills:p.skills,cover_url:media(p.cover_id)},official:{rank:p.rank}}:{};}if(legacyAllowed.has(name))return oldPublic(name,params);throw Error('این عملیات قدیمی دیگر در پنل اعضا استفاده نمی‌شود.');}
+window.AESHCore=Object.freeze({base:endpoint,configured,authenticated,needSetup,login,logout,myProfile,publicAvatar,publicDirectoryPhoto,publicWorkMedia,publicDirectory,publicWorks,legacyPublicWorks,rpc,state,adminData,reviewImage,base64,mutate,execute,person,work,publicReviews:()=>oldPublic('aesh_public_reviews'),submitReview:(name,body,honey='')=>oldPublic('aesh_submit_review',{p_display_name:name,p_body:body,p_website:honey}),newWorkId:()=>crypto.randomUUID()});
 })();

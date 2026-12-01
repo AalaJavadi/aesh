@@ -38,7 +38,7 @@
   }
   function convert(row) {
     if (!row || !row.id || !['teacher','student'].includes(row.owner_role)) return null;
-    if (!['aesh-member-works','aesh-owner-works'].includes(row.bucket_id)) return null;
+    if (row.bucket_id!=='aesh_media') return null;
     const image = api.publicWorkMedia(row.bucket_id, row.object_path);
     const thumb = api.publicWorkMedia('aesh-work-thumbs',row.thumb_path);
     if (!image || !thumb) return null;

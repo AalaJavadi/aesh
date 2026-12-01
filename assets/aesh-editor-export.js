@@ -19,32 +19,31 @@ function stripBadInline(root){
 }
 function setNode(dest,source){if(dest&&source)dest.replaceWith(source.cloneNode(true));}
 function headFor(doc,route){
-  const clean=(route.path||'/'),origin=TEST_MODE?'https://aesh-test.github.io':'https://aesh.ir',canonical=origin+clean;
+  const clean=(route.path||'/'),origin='https://aesh.ir',canonical=origin+clean;
   doc.title=route.title||'انجمن ادیتوران شایسته | AESH';
-  if(TEST_MODE){for(const selector of ['meta[name=robots]','meta[name=googlebot]']){const bot=doc.head.querySelector(selector);if(bot)bot.setAttribute('content','noindex,nofollow,noarchive');}}
-  const meta=(selector,key,value)=>{const el=doc.head.querySelector(selector);if(el)el.setAttribute(key,value);};
-  meta('#metaDescription','content',route.description||'انجمن ادیتوران شایسته');
-  for(const key of ['ogTitle','twitterTitle'])meta('#'+key,'content',route.title||doc.title);
-  for(const key of ['ogDescription','twitterDescription'])meta('#'+key,'content',route.description||'');
-  meta('#canonicalLink','href',canonical);meta('#ogUrl','content',canonical);
-  meta('#alternateFa','href',canonical);meta('#alternateDefault','href',canonical);
-  const rawImage=String(route.image||'').trim();
-  const localImage=/^\/(?!\/)[^<>\"']+\.(?:png|jpe?g|webp)(?:[?#].*)?$/i.test(rawImage)
-    ? rawImage : /^assets\/[^<>\"']+\.(?:png|jpe?g|webp)(?:[?#].*)?$/i.test(rawImage)
-      ? '/'+rawImage : '';
-  const roleFallback=route.kind==='teacher'?'/assets/social/teachers.jpg':
-    route.kind==='student'?'/assets/social/students.jpg':
-    route.kind==='work'?'/assets/social/portfolio.jpg':'/favicon.png';
-  const image=/^https:\/\//.test(rawImage)?rawImage:
-    new URL((localImage||roleFallback).replace(/#/g,'%23'),origin+'/').href;
-  meta('#ogImage','content',image);meta('#twitterImage','content',image);
-  const schema=doc.getElementById('structuredData');
-  if(schema){
-    const graph=[{'@type':'Organization','@id':origin+'/#organization','name':'انجمن ادیتوران شایسته','url':origin+'/'},{'@type':'WebPage','url':canonical,'name':route.title||doc.title,'description':route.description||'','inLanguage':'fa-IR'}];
-    if(route.kind==='teacher'||route.kind==='student')graph.push({'@type':'Person','name':route.item?.name||'','url':canonical});
-    if(route.kind==='work')graph.push({'@type':'CreativeWork','name':route.item?.title||'','url':canonical});
-    schema.textContent=JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c');
-  }
+  const desc=route.description||route.item?.bio||route.item?.description||doc.title;
+  const meta=(attr,key,value)=>{let n=doc.head.querySelector(`meta[${attr}="${key}"]`);if(!n){n=doc.createElement('meta');n.setAttribute(attr,key);doc.head.append(n);}n.content=value;return n;};
+  if(TEST_MODE){for(const bot of ['robots','googlebot'])meta('name',bot,'noindex,nofollow,noarchive');}
+  else {for(const bot of ['robots','googlebot'])meta('name',bot,'index,follow,max-image-preview:large');}
+  meta('name','description',desc);meta('property','og:title',doc.title);meta('name','twitter:title',doc.title);meta('property','og:description',desc);meta('name','twitter:description',desc);meta('property','og:url',canonical);
+  let c=doc.head.querySelector('link[rel=canonical]');if(!c){c=doc.createElement('link');c.rel='canonical';doc.head.append(c);}c.href=canonical;
+  for(const a of doc.head.querySelectorAll('link[hreflang]'))a.href=canonical;
+  const profile=route.kind==='teacher'||route.kind==='student',work=route.kind==='work',detail=profile||work;
+  const primary=doc.querySelector(profile?'#profileAvatar img':work?'#portfolioDetailMedia img':'__none__');
+  let raw=String(primary?.getAttribute('src')||route.image||'').trim(),image='';
+  if(detail&&!primary)raw='';
+  try{const u=new URL(raw,origin+'/');if(raw&&u.protocol==='https:'&&/\.(png|jpe?g|webp|gif|avif)(?:$|\?)/i.test(u.pathname+u.search))image=u.href;}catch(e){}
+  const name=String(route.item?.name||route.item?.title||doc.title),alt=profile?'تصویر '+name:name;
+  if(primary)primary.alt=alt;
+  for(const n of [...doc.head.querySelectorAll('meta[property^="og:image"],meta[name^="twitter:image"]')])n.remove();
+  if(image){meta('property','og:image',image);meta('name','twitter:image',image);meta('property','og:image:alt',alt);meta('name','twitter:image:alt',alt);}
+  let schema=doc.head.querySelector('script[type="application/ld+json"]');if(!schema){schema=doc.createElement('script');schema.type='application/ld+json';doc.head.append(schema);}schema.id='structuredData';
+  const graph=[{'@type':'Organization','@id':origin+'/#organization',name:'انجمن ادیتوران شایسته',url:origin+'/'},{'@type':'WebSite','@id':origin+'/#website',name:'AESH',url:origin+'/'}];
+  const page={'@type':profile?'ProfilePage':'WebPage','@id':canonical+'#webpage',url:canonical,name:doc.title,description:desc,inLanguage:'fa-IR',isPartOf:{'@id':origin+'/#website'}};
+  if(image)page.primaryImageOfPage={'@type':'ImageObject',url:image,contentUrl:image,caption:alt};
+  if(detail){const entity={'@type':profile?'Person':'VisualArtwork','@id':canonical+(profile?'#person':'#artwork'),name,url:canonical,description:desc};if(image)entity.image=image;if(work&&route.item?.ownerName)entity.creator={'@type':'Person',name:route.item.ownerName};graph.push(entity);page.mainEntity={'@id':entity['@id']};}
+  if(route.kind==='news'||route.kind==='course'){const entity={'@type':route.kind==='news'?'Article':'Course','@id':canonical+'#content',name,description:desc,url:canonical};if(image)entity.image=image;graph.push(entity);page.mainEntity={'@id':entity['@id']};}
+  graph.push(page);schema.textContent=JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c');
 }
 function setNav(doc,section){
   $$('[data-page]',doc).forEach(el=>el.classList.toggle('active',el.dataset.page===section));
@@ -113,8 +112,9 @@ function serializedDocument(route){
  doc.body.dataset.aeshKind=route.kind;doc.body.dataset.aeshPath=route.path; 
  // Recreate page-local enhancement modules; a homepage-only script is not enough.
  const scripts=Array.from(doc.querySelectorAll('script[src]'));
- for(const tag of scripts){if(tag.src.includes('aesh-home-stats'))tag.remove();}
+ for(const tag of scripts){if(/aesh-home-stats|aesh-public-js-|aesh-v6\.js/.test(tag.getAttribute('src')||''))tag.remove();}
  function addScript(filename){const x=doc.createElement('script');x.src='/assets/'+filename+'?v=5.0';x.defer=true;doc.body.appendChild(x);}
+ if(!doc.querySelector('script[src*="aesh-static.js"]'))addScript('aesh-static.js');
  function needsApi(){return route.kind==='teacher'||route.kind==='student'||route.kind==='work'||['/','/teachers/','/students/','/portfolio/','/about/'].includes(route.path);}
  if(needsApi()&&!doc.querySelector('script[src*="aesh-core.js"]')){addScript('aesh-config.js');addScript('aesh-core.js');}
  if(route.path==='/'){doc.body.dataset.aeshStaticWorkCount=String((window.__AESH_EXPORT_DATA__?.portfolio||[]).filter(x=>!x._aesh_cloud).length);addScript('aesh-home-stats.js');}
@@ -145,6 +145,7 @@ function serializedDocument(route){
     doc.body.dataset.aeshWorkId=String(route.item?._aesh_key||('legacy:'+String(route.item?.id||'')));
     if(!doc.querySelector('script[src*="aesh-vote-detail.js"]'))addScript('aesh-vote-detail.js');
  }
+ addScript('aesh-v6.js');
  // Redundant editor scripts must never be present in public pages.
  $$('script',doc).forEach(s=>{if(s.id==='embedded-data'||s.src?.includes('aesh-editor'))s.remove();});
  return '<!doctype html>\n'+doc.documentElement.outerHTML;
@@ -187,7 +188,7 @@ async function exportAll(){
  homeTemplate=await getText('index.html');
  const aboutPage=await getText('about/index.html');
  reviewSectionHtml=new DOMParser().parseFromString(aboutPage,'text/html').getElementById('aeshReviews')?.outerHTML||'';
- if(!homeTemplate.includes('aesh-static.js'))throw new Error('TEMPLATE_IS_NOT_INDEPENDENT');
+ if(!/aesh-static\.js|aesh-public-js-[a-f0-9]+\.js/.test(homeTemplate))throw new Error('TEMPLATE_IS_NOT_INDEPENDENT');
  // Current editor HTML and the newer password verifier are included ONLY at /editor/.
  let editorDoc=buildHtml({...d});const config=Auth.exportConfig();
  if(!config)throw new Error('MISSING_PASSWORD_HASH');
@@ -205,13 +206,16 @@ async function exportAll(){
  const existingSitemap=await getText('sitemap.xml');
  // The immutable 65 old URL slugs must never be lost when editing/rearranging content.
  const oldLinks=Array.from(existingSitemap.matchAll(/<loc>(https:\/\/aesh\.ir\/[^<]*)<\/loc>/g)).map(m=>m[1]);
- for(const old of oldLinks){const pathname=new URL(old).pathname;const name=routeFileName(pathname);if(!store.byName.has(name)){const preserved=await getText(name);if(!preserved.includes('aesh-static.js'))throw new Error('PREVIOUS_ROUTE_NOT_STANDALONE '+pathname);put(name,preserved);}}
+ for(const old of oldLinks){const pathname=new URL(old).pathname;const name=routeFileName(pathname);if(!store.byName.has(name)){const preserved=await getText(name);if(!/aesh-static\.js|aesh-public-js-[a-f0-9]+\.js/.test(preserved))throw new Error('PREVIOUS_ROUTE_NOT_STANDALONE '+pathname);put(name,preserved);}}
  let sm=buildSitemapXml(d);
  let needed=new Set(oldLinks);let actual=new Set(Array.from(sm.matchAll(/<loc>([^<]+)<\/loc>/g)).map(x=>x[1].replace(/&amp;/g,'&')));
  for(const uri of needed)if(!actual.has(uri)){sm=sm.replace('</urlset>',`  <url><loc>${uri.replace(/&/g,'&amp;')}</loc></url>\n</urlset>`);actual.add(uri);}
  for(const r of extra){const uri='https://aesh.ir'+r.path;if(!actual.has(uri))sm=sm.replace('</urlset>',`  <url><loc>${uri}</loc></url>\n</urlset>`);}
  if(TEST_MODE)sm=sm.replaceAll('https://aesh.ir','https://aesh-test.github.io');
  put('sitemap.xml',sm);
+ const xmlEscape=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ const imageEntries=[];for(const uri of new Set([...actual,...all.map(r=>'https://aesh.ir'+r.path)])){try{const n=routeFileName(new URL(uri).pathname);const entry=store.byName.get(n);if(!entry)continue;const raw=typeof entry==='string'?entry:entry.data||entry.bytes;if(!raw)continue;const html=typeof raw==='string'?raw:new TextDecoder().decode(raw);const doc=new DOMParser().parseFromString(html,'text/html');const img=doc.querySelector('meta[property="og:image"]')?.content;if(img&&/^https:\/\//.test(img))imageEntries.push('<url><loc>'+xmlEscape(uri)+'</loc><image:image><image:loc>'+xmlEscape(img)+'</image:loc></image:image></url>');}catch(e){}}
+ if(imageEntries.length)put('image-sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'+imageEntries.join('\n')+'</urlset>');
  if(TEST_MODE)put('.aesh-test','AESH isolated test environment. No production CNAME.\n');
  put('assets/aesh-search-index.json',makeSearchIndex(d));
  const manifest=JSON.parse(await getText('assets/aesh-package-files.json'));

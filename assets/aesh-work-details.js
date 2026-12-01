@@ -17,7 +17,7 @@
  main.hidden=true;
  const notice=document.createElement('p');notice.className='aesh-cloud-detail-notice';notice.textContent='در حال بررسی وضعیت انتشار این اثر…';main.after(notice);
  if(!api||!api.configured()){notice.textContent='وضعیت انتشار این اثر بدون ارتباط با سرور قابل تأیید نیست.';return;}
- api.publicWorks().then(rows=>{
+ (api.legacyPublicWorks?api.legacyPublicWorks():api.publicWorks()).then(rows=>{
    if(!Array.isArray(rows))throw Error('پاسخ انتشار معتبر نیست.');
    const r=rows.find(w=>'cloud:'+w.id===id&&(w.status===undefined||w.status==='published'));
    if(!r){notice.textContent='این نمونه‌کار در حال حاضر منتشرشده نیست.';return;}

@@ -3,7 +3,7 @@
  */
 (function(){
  'use strict';
- const LIMIT=100000;
+ const LIMIT=500000;
  const TYPES=['image/jpeg','image/png','image/webp'];
  const MAX_INPUT=20*1024*1024;
  function decode(file){return new Promise((resolve,reject)=>{
@@ -39,7 +39,7 @@
        }
      }
    }
-   throw new Error('حجم تصویر بدون افت کیفیت شدید به کمتر از ۱۰۰ کیلوبایت نرسید. فایل ساده‌تر یا کوچک‌تری انتخاب کنید.');
+   throw new Error('حجم تصویر بدون افت کیفیت شدید به کمتر از ۵۰۰ کیلوبایت نرسید. فایل ساده‌تر یا کوچک‌تری انتخاب کنید.');
  }
  function describe(result){if(!result)return '';
    return 'WebP نهایی: '+(result.bytes/1024).toFixed(1)+' کیلوبایت ('+result.bytes+' بایت) — '+result.width+'×'+result.height+' پیکسل'+(result.qualityWarning?' — قبل از ارسال کیفیت را با دقت بررسی کنید.':'');
